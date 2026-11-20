@@ -1,0 +1,6 @@
+body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;color:#222}
+section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:16px 0}
+input,select,button{font-size:16px;padding:8px;margin:4px}
+button{cursor:pointer}
+ul{padding-left:20px}
+small{color:#888}

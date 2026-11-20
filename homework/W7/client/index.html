@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>W7 聚會分帳與行程投票</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+<h1>聚會分帳與行程投票 <small>W7</small></h1>
+
+<section>
+<h2>1. 建立房間</h2>
+<input data-testid="room-title" id="roomTitle" placeholder="例如：週末台南兩天一夜" />
+<button data-testid="create-room" id="btnRoom">建立房間</button>
+<div data-testid="room-link" id="roomLink"></div>
+</section>
+
+<section>
+<h2>2. 成員（免登入）</h2>
+<input data-testid="member-name" id="memberName" placeholder="名字" />
+<button data-testid="add-member" id="btnMember">加入成員</button>
+<ul data-testid="member-list" id="memberList"></ul>
+</section>
+
+<section>
+<h2>3. 時間投票</h2>
+<input data-testid="poll-title" id="pollTitle" placeholder="投票主題，如：聚餐時間" value="聚餐時間" />
+<input data-testid="poll-options" id="pollOptions" placeholder="選項用逗號分隔" value="11/25 晚上, 11/26 中午" />
+<button data-testid="create-poll" id="btnPoll">建立投票</button>
+<div data-testid="poll-list" id="pollList"></div>
+<div data-testid="poll-result" id="pollResult"></div>
+</section>
+
+<section>
+<h2>4. 記帳（均分）</h2>
+<input data-testid="expense-title" id="expTitle" placeholder="項目，如：熱炒店晚餐" value="熱炒店晚餐" />
+<input data-testid="expense-amount" id="expAmount" placeholder="金額(元)" value="900" inputmode="numeric" />
+<select data-testid="expense-paidby" id="expPaidBy"></select>
+<button data-testid="add-expense" id="btnExpense">新增支出（全員均分）</button>
+<ul data-testid="expense-list" id="expList"></ul>
+</section>
+
+<section>
+<h2>5. 結算</h2>
+<button data-testid="calc-settle" id="btnSettle">計算最簡轉帳</button>
+<div data-testid="settle-result" id="settleResult"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
