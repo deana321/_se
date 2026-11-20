@@ -1,0 +1,74 @@
+services:
+  db:
+    image: postgres:15-alpine
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sololife}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sololife}
+      POSTGRES_DB: ${POSTGRES_DB:-sololife}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sololife"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./server
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "sqlite:///app/data/sololife.db"
+      POSTGRES_URL: ${POSTGRES_URL:-postgres://sololife:sololife@db:5432/sololife}
+      PORT: "3000"
+      ALLOW_TEST_RESET: "0"
+    volumes:
+      - sololife_data:/app/data
+      - ./reports:/app/reports
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health | grep -q ok || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: ""
+    depends_on:
+      - backend
+
+  python:
+    build: ./python
+    env_file:
+      - .env
+    environment:
+      POSTGRES_URL: ${POSTGRES_URL:-postgres://sololife:sololife@db:5432/sololife}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      frontend:
+        condition: service_started
+      backend:
+        condition: service_healthy
+      python:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  sololife_data:
