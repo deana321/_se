@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fcfaf4">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="icon" href="/src/art/mark.svg">
+    <title>木音合譜</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap row">
+        <div class="brand"><img src="/src/art/mark.svg" alt="">木音合譜</div>
+        <span class="divider"></span>
+        <button id="library" title="我的作品"><i data-lucide="folder-open"></i><span>我的作品</span></button>
+        <div class="spacer"></div>
+        <button id="save" title="儲存作品"><i data-lucide="save"></i><span>儲存</span></button>
+        <button id="exchange" title="匯出檔案"><i data-lucide="download"></i><span>匯出</span><i data-lucide="chevron-down" class="tiny"></i></button>
+        <button id="print" title="列印樂譜"><i data-lucide="printer"></i><span>列印</span></button>
+        <span class="divider"></span>
+        <button class="primary" id="upload"><i data-lucide="upload"></i>匯入檔案</button>
+      </div>
+    </header>
+
+    <main class="wrap workspace">
+      <aside id="settings">
+        <div class="settings-head row">
+          <h2><i data-lucide="sliders-horizontal"></i>樂譜設定</h2>
+          <button class="icon" id="reset" title="重設樂譜設定"><i data-lucide="rotate-ccw"></i></button>
+          <button class="icon" id="closeSettings" title="收起設定"><i data-lucide="x"></i></button>
+        </div>
+        <div class="segment" id="views">
+          <button data-view="solo"><i data-lucide="music-2"></i>個別譜</button>
+          <button data-view="group"><i data-lucide="layers"></i>合奏總譜</button>
+        </div>
+        <section>
+          <div class="row between">
+            <h3>演奏樂器</h3>
+            <button id="addPart" class="link"><i data-lucide="plus"></i>新增</button>
+          </div>
+          <div id="parts"></div>
+          <div class="row between octave">
+            <span>八度調整</span>
+            <div class="stepper">
+              <button class="icon" id="octDown" title="降八度"><i data-lucide="minus"></i></button>
+              <output id="octave"></output>
+              <button class="icon" id="octUp" title="升八度"><i data-lucide="plus"></i></button>
+            </div>
+          </div>
+          <p id="rangeHint" class="hint" hidden></p>
+        </section>
+        <section>
+          <h3>全曲移調</h3>
+          <div class="fields">
+            <label>原調<select id="from"></select></label>
+            <i data-lucide="arrow-right"></i>
+            <label>目標調<select id="to"></select></label>
+          </div>
+        </section>
+        <section class="fields rhythm">
+          <label>速度 (BPM)<input type="number" id="bpm" min="30" max="240" required></label>
+          <label>拍號<select id="meter"></select></label>
+        </section>
+        <section id="mobileActions" class="row between">
+          <button id="mobileUndo" disabled><i data-lucide="undo-2"></i>復原</button>
+          <button id="mobileRedo" disabled><i data-lucide="redo-2"></i>重做</button>
+          <button id="done" class="primary">完成</button>
+        </section>
+      </aside>
+      <div id="shade" hidden></div>
+      <div class="score-area">
+        <div class="row toolbar">
+          <button id="openSettings" class="outline" title="樂譜設定"><i data-lucide="sliders-horizontal"></i>設定</button>
+          <button id="edit" class="outline"><i data-lucide="pencil-line"></i>修譜</button>
+          <button class="icon" id="undo" title="復原" disabled><i data-lucide="undo-2"></i></button>
+          <button class="icon" id="redo" title="重做" disabled><i data-lucide="redo-2"></i></button>
+          <div class="spacer"></div>
+          <label class="row toggle"><input type="checkbox" id="numbers" checked><span>數字簡譜</span></label>
+          <span class="divider"></span>
+          <button class="icon" id="smaller" title="縮小"><i data-lucide="minus"></i></button>
+          <button id="zoom" title="恢復原比例">100%</button>
+          <button class="icon" id="larger" title="放大"><i data-lucide="plus"></i></button>
+          <span class="divider"></span>
+          <button class="icon" id="expand" title="專注模式"><i data-lucide="maximize"></i></button>
+        </div>
+        <article id="paper">
+          <div class="paper-head">
+            <canvas id="woods" aria-hidden="true"></canvas>
+            <h1><button id="title" title="修改曲名"></button></h1>
+            <div id="subtitle"></div>
+          </div>
+          <div class="paper-body">
+            <div class="row between score-meta">
+              <span id="tempo"></span>
+              <nav id="pages" aria-label="樂譜翻頁" hidden>
+                <button class="icon" id="prevPage" title="上一頁 (Page Up)" aria-label="上一頁"><i data-lucide="chevron-left"></i></button>
+                <select id="pageNumber" aria-label="跳至樂譜頁碼"></select>
+                <button class="icon" id="nextPage" title="下一頁 (Page Down)" aria-label="下一頁"><i data-lucide="chevron-right"></i></button>
+              </nav>
+              <span id="bars" aria-live="polite"></span>
+            </div>
+            <div id="score" aria-label="樂譜"></div>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap row player">
+        <div class="segment" id="sources">
+          <button data-source="score" aria-pressed="true"><i data-lucide="music"></i>譜面</button>
+          <button data-source="audio" disabled title="上傳音檔後即可對照原音"><i data-lucide="audio-lines"></i>原音</button>
+        </div>
+        <div class="row transport">
+          <button class="icon" id="prev" title="上一小節"><i data-lucide="skip-back"></i></button>
+          <button id="play" class="primary" title="播放"><i data-lucide="play"></i></button>
+          <button class="icon" id="next" title="下一小節"><i data-lucide="skip-forward"></i></button>
+        </div>
+        <div class="row timeline"><time id="now">0:00</time><input type="range" id="position" min="0" step="any" value="0" aria-label="播放進度"><time id="end"></time></div>
+        <button class="icon" id="repeat" title="循環播放" aria-pressed="false"><i data-lucide="repeat"></i></button>
+        <span class="divider"></span>
+        <div class="row volume">
+          <button class="icon" id="mute" title="靜音"><i data-lucide="volume-2"></i></button>
+          <input id="volume" type="range" min="0" max="1" value="0.75" step="0.01" aria-label="音量">
+        </div>
+      </div>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="row between"><h2 id="dialogTitle"></h2><button class="icon" id="close" title="關閉"><i data-lucide="x"></i></button></div>
+      <div id="content"></div>
+    </dialog>
+    <div id="message" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+<svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#2c211a"/><stop offset=".37" stop-color="#72604f"/><stop offset=".5" stop-color="#332821"/><stop offset="1" stop-color="#171510"/></linearGradient>
+    <g id="key"><circle r="1.8" fill="#bfb19a"/><circle r=".9" fill="#231f19"/></g>
+  </defs>
+  <g transform="translate(32 24) rotate(-35)" fill="url(#wood)" stroke="#30291f" stroke-width=".7">
+    <path d="M-32-7q3 3 12 3l40 1 4 1 9 .3-1 2-10 2-42 1.7q-8 0-12 3z"/>
+    <ellipse cx="-32" rx="2.3" ry="7" stroke="#a2987d" fill="#322b25"/>
+    <path d="M-21-4v8M-17-4v8M-4-4v8M13-3v6M17-3v6M21-3v6M24-2v4" stroke-width="1.5" stroke="#e2d5b6"/>
+    <path d="M-20-2h32M-18 3h15m-8-4v4M0-3v5h9" stroke="#efe9de" fill="none"/>
+    <use href="#key" x="-16"/><use href="#key" x="-11"/><use href="#key" x="-6"/><use href="#key" x="1"/><use href="#key" x="6"/><use href="#key" x="11"/>
+  </g>
+</svg>
