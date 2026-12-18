@@ -1,0 +1,3 @@
+# 本機預覽用的料理照片；公開版使用 assets/dishes.svg。
+/assets/*.webp
+__pycache__/

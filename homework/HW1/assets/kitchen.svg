@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 -8 612 194" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @keyframes spring {
+      0%, 24%, 100% { transform: none; }
+      4%  { transform: scale(1.035, .956) rotate(-1deg); }
+      10% { transform: translateY(-3px) scale(.975, 1.03) rotate(1.6deg); }
+      15% { transform: scale(1.022, .977) rotate(-.8deg); }
+      19% { transform: scale(.99, 1.01) rotate(.4deg); }
+    }
+    @keyframes sway {
+      0%, 23%, 100% { transform: rotate(0); }
+      5%  { transform: rotate(-5deg); }
+      11% { transform: rotate(6deg); }
+      16% { transform: rotate(-2deg); }
+      20% { transform: rotate(1deg); }
+    }
+    @keyframes blink {
+      0%, 36%, 40%, 100% { transform: scaleY(1); }
+      38% { transform: scaleY(.14); }
+    }
+    @keyframes steam {
+      from { transform: translateY(3px); opacity: .9; }
+      to { transform: translateY(-5px); opacity: .42; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .chef { transform-origin: 295px 150px; animation: spring 4.6s ease-in-out infinite; }
+      .ears { transform-origin: 293px 53px; animation: sway 4.6s .11s ease-in-out infinite; }
+      .spoon { transform-origin: 358px 134px; animation: sway 4.6s .04s ease-in-out infinite; }
+      .eyes { transform-origin: 294px 85.5px; animation: blink 4.6s ease-in-out infinite; }
+      .tomato { transform-origin: 122px 158px; animation: spring 4.6s 2.3s ease-in-out infinite; }
+      .steam { animation: steam 1.6s ease-in-out infinite alternate; }
+    }
+    #still:target * { animation: none; }
+  </style>
+  <defs>
+    <pattern id="gingham" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <rect width="18" height="18" fill="#fff5e9"/><path fill="#ff9193" opacity=".32" d="M0 0h9v18H0z"/><path fill="#ff9193" opacity=".32" d="M0 0h18v9H0z"/>
+    </pattern>
+    <g id="shine" stroke="#865235" stroke-width="2.4" fill="#ffd35d"><path d="M0-13Q1-3 10 0 2 2 0 13-2 2-10 0-2-2 0-13Z"/></g>
+    <path id="heart" d="M0 3C-17-7-11-18-4-12L0-8C6-22 17-12 9-4Z" fill="#ff98a7" stroke="#874638" stroke-width="2.2"/>
+  </defs>
+  <!-- A checked cloth, with a row of hand stitches along the hem -->
+  <path d="M58 171 161 133 455 130 566 169Q350 190 58 171Z" fill="#e8ad87" opacity=".16"/>
+  <path d="m47 163 112-36 303 3 108 34q-214 21-523-1Z" fill="url(#gingham)"/>
+  <path d="M61 161q282 18 495 1" stroke="#ea9191" stroke-width="2" stroke-dasharray="4 6"/>
+  <path d="M117 155q102 12 305 2m-36 5 117-7" stroke="#ce7567" stroke-width="12" opacity=".15"/>
+  <g stroke="#59392d" stroke-width="3.8">
+    <!-- The chef's ears, hat, apron and face -->
+    <g class="chef">
+      <g class="ears">
+        <path fill="#fffdf6" d="M282 66c-16-17-28-49-12-53 13-3 21 20 23 29 1-23 9-39 22-36 18 5 1 43-6 55Z"/>
+        <path d="M283 52q-14-29-9-30t14 25m11 1q5-33 13-33t-5 34" stroke="#ffc4bd" fill="#ffc4bd" stroke-width="2"/>
+      </g>
+      <path d="M243 150q-1-48 40-52 65-10 63 52Z" fill="#fffdf7"/>
+      <path d="m263 113 7 24-9 16 76 1-9-17 5-26-10-3-7 21-36 1-7-20Z" fill="#faa5a1"/>
+      <path d="M248 67q10-26 53-25c33-1 51 17 54 38 15 33-14 47-50 49-53 3-82-15-62-51Z" fill="#fffefa"/>
+      <g transform="rotate(12 340 46)">
+        <path fill="#fffef9" d="M310 52q-15-14-2-27 6-5 16-3c4-15 27-16 32 0 21-3 24 23 7 28l-2 14-52-2Z"/>
+        <path stroke-width="2.8" d="m310 52 51 1m-37-6-3-10m19 10 1-11"/>
+      </g>
+      <g transform="rotate(4 295 92)">
+        <path stroke="#ffc1bd" stroke-width="13" d="M258 98h8m57-1h9"/>
+        <path class="eyes" d="M270 84v3m48-3v3" stroke-width="7"/>
+        <path d="M284 92q4 8 10 0 4 7 10 0" stroke-width="3.7"/>
+        <path d="M289 96q5 15 11 0" fill="#ff94a3" stroke-width="2.8"/>
+      </g>
+      <!-- Wooden spoon -->
+      <g class="spoon">
+        <path fill="#f4b778" d="M351 138 377 83c-9-15 7-39 20-32 14 7 2 33-12 35l-23 58Z"/>
+        <path d="M383 70q3-11 9-12" stroke="#ffe0a4" stroke-width="4"/>
+        <path fill="#fffdf6" d="M335 145q7-17 15-20 2-21 19-15c15 6 6 28-6 32l-8 8"/>
+        <path d="m368 123 6 3" stroke-width="2.6"/>
+      </g>
+    </g>
+    <!-- Strawberry enamel stockpot -->
+    <path d="M185 131q-29-9-25 4t29 6m118-6q33-9 34 0t-31 7" fill="#ff9598"/>
+    <path d="m182 118 128-4q0 52-23 54-52 7-88-2-13-2-17-48Z" fill="#ffa6a7"/>
+    <path d="M193 141q1 12 7 15m4-19v7" stroke="#ffdfcf" stroke-width="5"/>
+    <path d="M251 155c-27-15-8-27-2-15 9-13 25-1 2 15Z" stroke="none" fill="#fff9df"/>
+    <path fill="#ffcac0" d="M177 115q1-5 70-5 68-3 70 5 1 8-9 9-61 6-124 1-8 0-7-10Z"/>
+    <path d="M194 114q-3-14 33-23 8-2 15-2 30-2 52 21" fill="#ff939b"/>
+    <path fill="#eaa56c" d="M232 90q-11-11 6-14t9 13Z"/>
+    <path d="M204 108q9-8 15-8" stroke="#ffe0d4"/>
+    <path fill="#fffef7" d="M306 126q9-17 23-8c12 10 3 29-11 25q-16-2-12-17Z"/>
+    <path d="M310 130v5m8-3v6" stroke-width="2.2"/>
+    <!-- Happy tomato and leaves -->
+    <g class="tomato">
+      <g transform="rotate(-9 124 134)">
+        <path d="M120 104Q90 94 84 121q-9 39 34 38 40 2 39-31 0-29-37-24Z" fill="#ff8672"/>
+        <path d="M108 106 98 100l13-1-5-10 14 9q16-15 18-8l-8 10 13 4-17 2-6 9-5-10Z" fill="#9dc87b" stroke-width="3"/>
+        <path d="M91 125q1-9 8-11" stroke="#ffdbb1" stroke-width="4"/>
+        <path d="M104 130v2m29-2v2" stroke-width="5.6"/><path d="M114 134q4 7 9 0" stroke-width="2.8"/>
+        <path d="M98 138h5m30 0h5" stroke="#f76062" stroke-width="5"/>
+      </g>
+    </g>
+    <path class="steam" d="M189 91q-11-10-3-20t-3-19m22 27q-6-7 1-13t-1-10" stroke="#c89b83" stroke-width="3"/>
+    <!-- Carrot and greenery -->
+    <g transform="rotate(4 494 128)">
+      <path fill="#9dc47b" d="M478 116q-16-26 0-28 5-1 7 8 0-28 16-24 12 5-3 25 23-17 29-1 5 14-37 22Z"/>
+      <path fill="#ffad65" d="M480 105c17-1 29 23 16 34-14 12-72 30-77 21-7-10 41-54 61-55Z"/>
+      <path d="m460 116 8 8m-24 5 6 6m25 5 4 5" stroke-width="3"/>
+    </g>
+    <path fill="#fff9ef" d="M386 144q-5-17 15-19c7-24 51-17 46 5q23 6 1 24-17 10-54 3-19-3-8-13Z"/>
+    <path d="M400 143q1-16 18-16 17 1 18 16 0 10-18 10t-18-10Z" fill="#ffd359" stroke-width="3"/>
+    <path d="M409 137q1-3 6-4" stroke="#fffadd"/>
+    <path d="M155 159q-11-13-6-17 9-7 14 8 7-14 14-8t-11 18Z" stroke-width="2.7" fill="#a9cc84"/>
+  </g>
+  <use href="#heart" transform="translate(136 64) rotate(-13) scale(1.13)"/>
+  <use href="#heart" transform="translate(439 80) rotate(14) scale(.85)"/>
+  <use href="#shine" transform="translate(59 112) rotate(-10)"/>
+  <use href="#shine" transform="translate(232 34) rotate(8) scale(.8)"/>
+  <use href="#shine" transform="translate(416 34) rotate(-9) scale(.87)"/>
+  <use href="#shine" transform="translate(543 127) rotate(10) scale(.8)"/>
+  <path d="m67 78-7-9m18 3-1-11m453 19 11-9m-4 21 14-2" stroke="#f2ad4e" stroke-width="4.8"/>
+  <g fill="#fca4aa"><circle cx="107" cy="76" r="3.5"/><circle cx="181" cy="26" r="3"/><circle cx="468" cy="52" r="4"/><circle cx="571" cy="110" r="3.7"/></g>
+</svg>

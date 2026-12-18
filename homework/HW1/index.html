@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf2">
+  <title>FoodCurl｜今天想吃什麼？</title>
+  <link rel="icon" href="assets/egg.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="journal.css">
+  <script src="household.js" defer></script>
+  <script src="ingredients.js" defer></script>
+  <script src="preview.js" defer></script>
+  <script src="journal.js" defer></script>
+  <script src="curl.js" defer></script>
+</head>
+<body class="on-cover">
+  <!-- 圖示放在同一份文件內，直接用 file:// 開啟也能引用。 -->
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="dish" viewBox="0 0 24 24"><path d="M3 16a9 9 0 0 1 18 0zM2 19h20M12 7V4m-2 0h4m-7 9q1-2 3-2.5"/></symbol>
+    <symbol id="fridge" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="19" rx="3"/><path d="M4.5 10h15M8 6v1m0 6v3m-1 5v1m10-1v1"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-2.7 6.3-6.3 2.7 2.7-6.3z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5C9 18 2 13.8 2 8.4 2 3 8.6 1.3 12 6.7 15.5 1.3 22 3 22 8.4c0 5.4-7 9.6-10 12.1Z"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M8 16v-5m5 5V5m5 11V8"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="hamburger" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 .8 6"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M2 20v-1c0-3.4 2.8-5.5 7-5.5s7 2.1 7 5.5v1M16 4.5a3.5 3.5 0 0 1 0 6.3m2 3.2c2.6.8 4 2.5 4 5v1"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M18 7V4.5q0-2-2-1.5L5 5.5q-2 .4-2 3V18q0 3 3 3h12q3 0 3-3V9q0-2-3-2H6M21 11h-4a2.5 2.5 0 0 0 0 5h4"/></symbol>
+    <symbol id="plates" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 3v5q0 2 2 2t2-2V3M4 3v18m17 0V3q-3 2-3 8l3 2"/></symbol>
+    <symbol id="pot" viewBox="0 0 24 24"><path d="M4 10h16v6q0 4-4 4H8q-4 0-4-4zM3 10h18m-17 3H1m19 0h3M5 9.5q.7-4 7-4t7 4m-7-4V3m-2 0h4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="3.3"/></symbol>
+    <symbol id="wand" viewBox="0 0 24 24"><path d="m2 19 12-12 3 3L5 22zM11 10l3 3M5 3v5M2.5 5.5h5M19 1v4m-2-2h4m-2 11v6m-3-3h6"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h3m-3-3 3 3-3 3M3 18h2q2.5 0 4-2.5m6-7Q17 6 19 6h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1.5V19q6-1.5 10 1.5Q16 17.5 22 19V4.5Q16 3 12 6v14.5"/></symbol>
+    <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15 8.5q-1-.8-3-.8c-4.5 0-4.5 4.3 0 4.3s4.5 4.3 0 4.3q-2 0-3-.8M12 6v1.5m0 9V18"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4" stroke-width="2.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+
+    <symbol id="chef" viewBox="0 0 40 40">
+      <path fill="#fffef9" d="M9 24C0 23 0 9 11 10c3-9 16-9 18 0 11-1 12 13 2 14l-1 10q-11 2-20 0z"/>
+      <path fill="#ffa2a3" d="M9.5 28q11 1.5 21 0l-.5 6q-11 2-20 0z"/><path d="m16 24-1-5m9 5 1-5M6.8 17q0-3 3-3"/>
+    </symbol>
+    <symbol id="skillet" viewBox="0 0 80 64">
+      <path fill="#eab274" d="m47 29 23-20q8-4 8 5L51 37Z"/>
+      <path d="m71 15 2-2M54 23l5 6"/>
+      <path fill="#ff9a92" d="M4 37q-1 21 27 21 29 0 28-21Z"/>
+      <ellipse cx="31.5" cy="36" rx="28" ry="15" fill="#8f7566"/>
+      <path fill="#fffef6" d="M19 32q4-9 16-5 12-1 12 8 9 8-10 9-7 6-16 0-17-1-8-9Z"/>
+      <ellipse cx="30" cy="36" rx="9" ry="6" fill="#ffcb50"/><path d="m26 35 2-1" stroke="#fff7d9"/>
+    </symbol>
+    <symbol id="wok" viewBox="0 0 80 64">
+      <path d="M10 33Q-3 21 3 36l8 3m43-5 16-14"/>
+      <path fill="#e7a569" d="m59 25 12-12q8-3 6 6L64 30Z"/>
+      <path fill="#a6bbbd" d="M7 32Q13 60 34 59q21 0 26-27Z"/>
+      <ellipse cx="33.5" cy="32" rx="26.5" ry="7" fill="#7d797a"/>
+      <path fill="#accc77" d="M28 35Q11 34 12 23q8-3 13 4-2-11 8-10 7 6 1 14Z"/>
+      <path fill="#ffac6b" d="m31 35 9-13 9 4-7 10ZM18 13l-5-6 7-3 4 7Z"/>
+      <path fill="#8ec488" d="M44 15q0-8 11-9-1 10-11 9Z"/><path d="m18 45 6 5" stroke="#f9f7df" stroke-width="3"/>
+    </symbol>
+    <symbol id="stockpot" viewBox="0 0 80 64">
+      <path fill="#f6bd70" d="M35 14q-8-11 5-11t5 11"/>
+      <path fill="#ff989a" d="M14 26q3-15 26-15t26 15M15 30Q0 27 3 35q2 5 12 3m50-8q15-3 12 5-2 5-12 3"/>
+      <path fill="#ffada6" d="M13 24h54l-3 26q-1 8-10 8H26q-9 0-10-8Z"/>
+      <rect x="10" y="22" width="60" height="6" rx="3" fill="#ffd2bd"/>
+      <path d="m22 35 1 9m3-26 5-2" stroke="#fff0d4" stroke-width="3.4"/>
+      <path d="M40 50q-14-10-6-14 4-2 6 3 2-5 6-3 8 4-6 14Z" fill="#fffdf2" stroke="none"/>
+    </symbol>
+    <symbol id="cooker" viewBox="0 0 80 64">
+      <path fill="#f1b76b" d="M32 12V8q0-4 4-4h8q4 0 4 4v4M20 53h8v7h-8zm32 0h8v7h-8z"/>
+      <path fill="#fffcf0" d="M13 21Q15 11 40 11t27 10M14 26Q0 23 3 32q2 4 12 2m51-8q14-3 11 6-2 4-12 2"/>
+      <rect x="13" y="22" width="54" height="34" rx="9" fill="#b0d8bd"/>
+      <rect x="11" y="19" width="58" height="6" rx="3" fill="#fff6da"/>
+      <rect x="29" y="31" width="22" height="20" rx="5" fill="#fffefa"/>
+      <circle cx="40" cy="36" r="2.5" fill="#f68879" stroke="none"/><rect x="34" y="41" width="12" height="7" rx="2" fill="#f8bf7d"/>
+      <path d="M20 32v10" stroke="#e9fff4" stroke-width="3.5"/>
+    </symbol>
+    <symbol id="rice-bowl" viewBox="0 0 46 42">
+      <path stroke-width="2.5" d="M27 19 37 2M32 20 44 6"/>
+      <path fill="#fffef8" d="M5 22q-3-9 5-10 1-8 9-6 6-5 11 3 7-1 7 6 6 2 3 8Z"/>
+      <path d="m12 16 1-2m5-3 2 1m6 3 2-1" stroke="#e7c39a"/>
+      <path fill="#f68c8c" d="m15 34-1 5q9 1 17 0l-1-5"/>
+      <path fill="var(--bowl, #ffa2a3)" d="M2 20q20 2 40 0c-1 23-38 23-40 0Z"/>
+      <path d="m14 26 .2 1m15-.9-.2 1m-10 .8q2.6 4 5.5 0" stroke-width="2.5"/><path d="m11 29 2 .2m17 .1 2-.3" stroke="#ed6f75" stroke-width="3"/>
+    </symbol>
+    <symbol id="slip" viewBox="0 0 36 38">
+      <path d="M5 3l4 3 5-3 5 3 5-3 4 3v25l-4 4-5-3-5 3-5-3-4 3z" fill="#fffdf4"/>
+      <path d="M10 12h12m-12 5h8m-8 5h5"/><path fill="#ffad98" d="m17 30 1-6L29 12q1-1 3 1t1 3L22 28z"/><path d="m18 24 4 4m5-14 4 4"/>
+    </symbol>
+    <symbol id="diary" viewBox="0 0 48 48">
+      <rect x="8" y="5" width="32" height="38" rx="5" fill="#ffaaa9"/>
+      <path d="M15 5v38M5 14h6M5 24h6M5 34h6"/>
+      <rect x="20" y="12" width="14" height="10" rx="2" fill="#fffdf0"/>
+      <path d="M30 7v-4h5v4" fill="#ffce70"/><path d="M28 36c-10-6-4-12 0-8 4-4 10 2 0 8Z" fill="#fff2cb"/>
+    </symbol>
+    <symbol id="purse" viewBox="0 0 48 48">
+      <path d="M12 15 7 9q-1-2 2-2l24 4 4 10Z" fill="#b5d996"/>
+      <path d="M9 16 27 5q4-3 5 1l5 11" fill="#d6ebb7"/>
+      <rect x="4" y="14" width="38" height="28" rx="6" fill="#ffce72"/>
+      <path d="M43 23H32a5 5 0 0 0 0 10h11q3-5 0-10Z" fill="#fff3c9"/>
+      <circle cx="33" cy="28" r="1" fill="currentColor"/><path d="M10 26v2m11-2v2m-8 3q2.5 3 5 0"/>
+    </symbol>
+    <symbol id="cooler" viewBox="0 0 48 48">
+      <rect x="9" y="3" width="30" height="40" rx="6" fill="#a7dbc7"/>
+      <path d="M9 20h30M15 11v4m0 11v6M14 43v2m20-2v2"/>
+      <path d="m23 24 10 2-2 11-10-2Z" fill="#fff6da"/><path d="m25 30 4 1"/>
+      <circle cx="29" cy="25" r="2.5" fill="#ff9b87"/><path d="M15 7h7" stroke="#f2ffef"/>
+    </symbol>
+    <symbol id="calendar" viewBox="0 0 48 48">
+      <rect x="5" y="8" width="38" height="34" rx="6" fill="#fffdf4"/>
+      <path d="M5 19v-5q0-6 6-6h26q6 0 6 6v5Z" fill="#9acfe7"/>
+      <path d="M14 5v7M34 5v7M12 26h3m6 0h3m6 0h3M12 34h3m6 0h3"/>
+      <path d="M36 43c-16-9-6-19 0-11 6-8 15 2 0 11Z" fill="#ffa0a4"/>
+    </symbol>
+    <symbol id="basket" viewBox="0 0 48 48">
+      <path d="m9 19-3-6q-1-4 3-4l7 4q-3-12 4-8l6 13" fill="#b8db8f"/>
+      <path d="M27 21 36 7q6-7 9 1l-5 14" fill="#ffcb72"/><path d="m36 8 3 2m-7 4 3 2"/>
+      <path d="m5 21 4 17q1 4 6 4h18q5 0 6-4l4-17Z" fill="#ffae86"/>
+      <rect x="3" y="18" width="42" height="6" rx="3" fill="#ffdbac"/>
+      <path d="m14 21 10-12 10 12m-18 9 1 6m7-6v6m8-6-1 6"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap header-inner">
+      <button class="brand" id="home" aria-label="FoodCurl 回封面"><img src="assets/egg.svg" alt="" width="48" height="45">FoodCurl</button>
+      <nav aria-label="主要功能" id="nav">
+        <button data-panel="today" aria-current="page"><svg class="icon"><use href="#dish"/></svg>今日菜單</button>
+        <button data-panel="kitchen"><svg class="icon"><use href="#fridge"/></svg>我的廚房</button>
+        <button data-panel="explore"><svg class="icon"><use href="#compass"/></svg>探索食譜</button>
+        <button data-panel="saved"><svg class="icon"><use href="#heart"/></svg>我的收藏</button>
+        <button data-panel="spending"><svg class="icon"><use href="#chart"/></svg>開銷統計</button>
+        <button data-panel="journal"><svg class="icon"><use href="#book"/></svg>生活手帳</button>
+      </nav>
+      <button class="curl outline" data-panel="curl" aria-label="MyCurl 請求工具"><svg class="icon"><use href="#terminal"/></svg>MyCurl</button>
+      <button id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="nav"><svg class="icon"><use href="#hamburger"/></svg></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="welcome" aria-labelledby="headline">
+      <div class="cover-only binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="cover-only bookmark" data-panel="more" title="更多功能" aria-label="更多功能"><svg class="icon"><use href="#hamburger"/></svg></button>
+      <div class="cover-only brand"><img src="assets/egg.svg" alt="" width="48" height="45">FoodCurl</div>
+      <div class="greeting">
+        <h1 id="headline">今天想吃什麼？
+          <svg class="rays" viewBox="0 0 50 50" fill="none" stroke="#ffbf52" stroke-width="5.5" stroke-linecap="round" aria-hidden="true"><path d="m14 12 12 14M5 37l15 2M39 6l-1 13"/></svg>
+          <svg class="underline" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffdf83" d="M9 14C80 2 275-3 385 9q25 7-4 9Q186 9 13 24-4 24 9 14"/></svg>
+          <svg class="love" viewBox="0 0 56 54" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 45C12 34 1 12 13 9c9-3 11 11 11 11C38-3 60 14 42 30 35 36 25 40 17 45Z" stroke="#e87874" stroke-width="3.2" fill="#ffacae"/><path d="M32 17q4-4 8-2" fill="none" stroke-width="3" stroke="#ffebe6"/></svg>
+        </h1>
+        <p>用家裡的食材，搭配剛剛好的一餐。</p>
+      </div>
+      <svg class="trail" viewBox="0 0 170 100" fill="none" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 84Q53 93 69 58C89 8 26 43 68 66q27 15 65-29" stroke="#deb893" stroke-width="2.4" stroke-dasharray="5 8"/>
+        <g fill="#b5d58a" stroke="#668950" stroke-width="2.8" stroke-linejoin="round"><path d="M138 35q-20-9-10-29 13 11 10 29Z"/><path d="M139 35q3-22 28-21-7 21-28 21Z"/></g>
+      </svg>
+      <picture class="kitchen-art">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/kitchen.svg#still">
+        <img src="assets/kitchen.svg" alt="兔子主廚和蔬菜一起準備今天的料理" width="612" height="194">
+      </picture>
+      <button id="start" class="cover-only primary"><svg class="icon"><use href="#wand"/></svg><span>開始配菜</span><svg class="icon"><use href="#chevron"/></svg></button>
+      <div class="cover-only shortcuts" id="shortcuts" role="group" aria-label="生活手帳">
+        <button data-panel="ledger"><svg class="sticker" aria-hidden="true"><use href="#diary"/></svg>生活記帳</button>
+        <button data-panel="budgeting"><svg class="sticker" aria-hidden="true"><use href="#purse"/></svg>預算管理</button>
+        <button data-panel="fridge"><svg class="sticker" aria-hidden="true"><use href="#cooler"/></svg>智慧冰箱</button>
+        <button data-panel="solo"><svg class="sticker" aria-hidden="true"><use href="#rice-bowl"/></svg>一人料理</button>
+        <button data-panel="week"><svg class="sticker" aria-hidden="true"><use href="#calendar"/></svg>每週菜單</button>
+        <button data-panel="shopping"><svg class="sticker" aria-hidden="true"><use href="#basket"/></svg>購物清單</button>
+      </div>
+    </section>
+
+    <div id="planner">
+      <section id="quiz" aria-labelledby="question">
+        <div class="quiz-head">
+          <button id="back"><svg class="icon"><use href="#chevron"/></svg><span>上一題</span></button>
+          <div class="progress"><span id="position"></span><div id="segments" aria-hidden="true"></div></div>
+          <button id="restart"><svg class="icon"><use href="#reset"/></svg>重填</button>
+        </div>
+        <h2 id="question" tabindex="-1" aria-describedby="position hint"></h2>
+        <p id="hint"></p>
+        <div id="answers"></div>
+      </section>
+
+      <section class="menu" aria-labelledby="menu-heading" hidden>
+        <div class="line plan-info">
+          <span id="conditions-summary"></span>
+          <button data-panel="edit"><svg class="icon"><use href="#pencil"/></svg>修改條件</button>
+        </div>
+        <div class="line menu-head">
+          <h2 id="menu-heading" tabindex="-1"><svg class="sticker"><use href="#rice-bowl"/></svg>今日菜單</h2>
+          <div class="summary"><p id="menu-summary" aria-live="polite"></p><span>示範資料</span></div>
+          <button id="shuffle-all" class="outline"><svg class="icon"><use href="#shuffle"/></svg>整組重選</button>
+        </div>
+        <div id="cards"></div>
+        <div id="unused-food" hidden></div>
+        <section class="receipt" aria-labelledby="receipt-heading">
+          <div class="line receipt-head">
+            <h3 id="receipt-heading"><svg class="sticker"><use href="#slip"/></svg>本餐小收據</h3>
+            <span id="rice-info"></span>
+            <span class="demo"><svg class="icon"><use href="#info"/></svg>食材成本為估算值</span>
+          </div>
+          <dl class="totals" aria-live="polite" aria-atomic="true">
+            <div><dt>整餐成本</dt><dd id="total"></dd></div>
+            <div><dt>每人餐費</dt><dd id="per-person"></dd></div>
+            <div><dt>剩餘預算</dt><dd id="balance"></dd></div>
+            <div><dt>預估完成時間</dt><dd id="duration"></dd></div>
+          </dl>
+          <p id="notice" role="status"></p>
+        </section>
+        <section class="cook-confirm" aria-label="確認要煮的料理">
+          <p id="cook-summary" aria-live="polite"></p>
+          <div class="cook-controls">
+            <label>今天<select id="cook-slot" aria-label="用餐時段"><option>早餐</option><option>午餐</option><option selected>晚餐</option></select></label>
+            <button class="primary" id="confirm-cook"><svg class="icon"><use href="#check"/></svg><span>確認要煮</span></button>
+          </div>
+          <button class="secondary" id="confirmed-link" data-panel="today" hidden>查看今日菜單<svg class="icon"><use href="#chevron"/></svg></button>
+        </section>
+        <div class="journal-actions menu-actions">
+          <button class="outline" data-panel="schedule"><svg class="icon"><use href="#calendar"/></svg>加入每週菜單</button>
+          <button class="outline" data-panel="shop-menu"><svg class="icon"><use href="#basket"/></svg>加入購物清單</button>
+        </div>
+        <button class="secondary" id="new-plan"><svg class="icon"><use href="#reset"/></svg>重新填寫</button>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="line panel-head">
+      <h2 id="panel-title"></h2>
+      <button id="journal-home" data-panel="journal" aria-label="回生活手帳"><svg class="icon"><use href="#book"/></svg><span>生活手帳</span></button>
+      <button id="dismiss" aria-label="關閉" autofocus><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div id="panel-body"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

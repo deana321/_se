@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 248" width="900" height="620" stroke="#633f30" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <style>
+    .dish { display: none; }
+    .dish:target { display: inline; }
+  </style>
+  <defs>
+    <pattern id="cloth" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <path fill="#fff5df" stroke="none" d="M0 0h32v32H0z"/>
+      <path stroke="#f59a85" stroke-width="16" opacity=".23" d="M8 0v32M0 8h32"/>
+    </pattern>
+    <path id="spark" fill="#ffd365" stroke-width="2" d="M0-11Q1-2 8 0Q1 2 0 11Q-1 2-8 0Q-1-2 0-11Z"/>
+    <g id="plate">
+      <ellipse cy="14" rx="124" ry="73" fill="#c8dcd7"/>
+      <ellipse rx="128" ry="76" fill="#fffef5"/>
+      <ellipse rx="118" ry="67" stroke="#79b8ba" stroke-dasharray="9 6"/>
+      <ellipse rx="102" ry="55" fill="#f9e9cf" stroke="#e4c19e"/>
+    </g>
+    <g id="bowl">
+      <path d="M-112-16Q-100 86 0 86T112-16Z" fill="#93c6c5"/>
+      <path d="M-78 34q12 16 30 21m19 9 6 2" stroke="#dbf4e5" stroke-width="7"/>
+      <ellipse cy="-16" rx="112" ry="62" fill="#fffef5"/>
+      <ellipse cy="-15" rx="100" ry="51" fill="#ffdf8e" stroke="#dd9953"/>
+      <path d="M-77 6q10 6 22 8m116-55 10 4m-62 59 14-1" stroke="#fff4cf" stroke-width="5"/>
+    </g>
+    <g id="garnish" stroke="#47743d" stroke-width="2.5" fill="#b8de76">
+      <ellipse rx="6" ry="3" transform="translate(-62 -10) rotate(25)"/>
+      <ellipse rx="5" ry="3" transform="translate(31 -28) rotate(-50)"/>
+      <ellipse rx="6" ry="3" transform="translate(-13 21) rotate(-25)"/>
+      <path d="M-30-39l6 6m14 17 8-3m56 21 3 6m-28 25 7-3" stroke-width="5"/>
+    </g>
+    <g id="wing">
+      <path fill="#bb562c" d="M-54-9C-66-31-33-37-8-25S32-10 54-11C69-7 55 9 32 12S1 28-22 20Q-40 15-54-9Z"/>
+      <path fill="#ea883b" stroke="none" d="M-49-13C-50-31-28-28-5-18S24-10 43-6Q34 2 5 8T-49-13Z"/>
+      <path d="M-44-16q11-9 26 0m-14 9 3 2m17 4 2-2m16 2 5-2" stroke="#ffe2a0" stroke-width="4"/>
+      <path d="M-10 14Q8 8 29 7" stroke="#8c4127"/>
+    </g>
+    <g id="cube">
+      <path d="M-21-11 7-23 22-9 21 12-5 22-21 10Z" fill="#cd763a"/>
+      <path d="M-21-11 7-23 22-9-5 2Z" fill="#ffbd64"/>
+      <path d="M-5 2v18m-6-30 12-5"/>
+    </g>
+    <g id="chunks">
+      <use href="#cube" x="-47" y="-18"/><use href="#cube" x="-3" y="-33"/><use href="#cube" x="45" y="-24"/>
+      <use href="#cube" x="-69" y="6"/><use href="#cube" x="-20" y="7"/><use href="#cube" x="21" y="-2"/>
+      <use href="#cube" x="61" y="9"/><use href="#cube" x="17" y="25"/>
+    </g>
+    <g id="floret" stroke="#3f683b">
+      <path d="M-9 27q8-17-11-32h41Q2 10 10 27Z" fill="#cae679"/>
+      <path d="M-20 4C-32 1-29-17-18-17-17-33 5-34 9-23 19-29 28-17 24-11 36 1 22 13 11 5 4 14-10 13-12 4Z" fill="#77b553"/>
+      <path d="M-18-9q3-5 7-4m4-6 5-1m12 9 4 1" stroke="#c5ea84" stroke-width="4"/>
+    </g>
+    <g id="leaf" stroke="#467240">
+      <path d="M-32 18C-57-8-21-29-8-19 8-38 35-19 30-4 52 19 9 30-4 16Q-12 21-32 18Z" fill="#77b75e"/>
+      <path d="M-48 17Q-20 4 12-7M-7 0l-5-12m12 9 12 9" stroke="#d6ec83" stroke-width="5"/>
+    </g>
+    <g id="leaves">
+      <use href="#leaf" transform="translate(-45 -20) rotate(37)"/><use href="#leaf" transform="translate(14 -32) rotate(-16)"/>
+      <use href="#leaf" transform="translate(54 -6) rotate(-40)"/><use href="#leaf" x="-8"/>
+      <use href="#leaf" transform="translate(-52 12) rotate(193)"/><use href="#leaf" transform="translate(24 23) rotate(12)"/>
+    </g>
+    <path id="scramble" fill="#ffcf4c" stroke="#b7782a" d="M-28-1Q-20-23-5-14C5-32 24-16 20-11 41-8 25 13 14 12Q3 25-8 14-31 18-28-1Z"/>
+    <g id="wedge">
+      <path fill="#f46b50" d="M-31-8Q-21 31 11 19 26 14 30-11Z"/>
+      <path stroke="#ffbd6e" d="M-21-4Q-7 25 19-3M-10 0l4 5M9-1 5 5" stroke-width="4"/>
+    </g>
+    <g id="slice">
+      <ellipse cy="6" rx="30" ry="17" fill="#689954" stroke="#436843"/>
+      <ellipse cy="-4" rx="30" ry="17" fill="#daf191" stroke="#436843"/>
+      <path d="M-15-5l5 1M0-12v5m10 3 5-3M-2 3l4 2" stroke="#8abe64" stroke-width="4"/>
+    </g>
+    <g id="cob">
+      <rect x="-28" y="-25" width="56" height="47" rx="14" fill="#ffbb30"/>
+      <path d="M-26-8h52M-26 6h52M-11-22v39M6-22v39M20-19v31" stroke="#d47c2a" stroke-width="2"/>
+      <ellipse cx="-20" cy="-2" rx="12" ry="22" fill="#ffe585"/>
+      <ellipse cx="-20" cy="-2" rx="5" ry="12" fill="#fff2bb" stroke="#e8a13a"/>
+    </g>
+    <g id="prawn">
+      <path d="M8 20 34 8 30 24 39 34 11 31Z" fill="#eb6446"/>
+      <path fill="#ff9665" d="M26-9C36-27-5-43-24-16S-17 41 14 30L9 16C-18 15-13-12 2-4Q20 8 26-9Z"/>
+      <path d="M-12-22q11 7 9 15m-20-5 13 9M-23 8l11-5M-12 22l6-9" stroke="#ffe5bb" stroke-width="5"/>
+      <circle cx="16" cy="-15" r="2" fill="#633f30"/>
+    </g>
+    <g id="cap">
+      <path d="M-10 0l-4 20q14 9 27 0L8 0Z" fill="#fff3d2"/>
+      <path fill="#bf8557" d="M-27 4C-30-32 22-39 27 0 30 12-26 13-27 4Z"/>
+      <path d="M-9-13 9-1M8-15-7-1" stroke="#ffe2ab" stroke-width="4"/>
+    </g>
+    <g id="meat">
+      <path d="M-40 2Q-27-23-4-13T34-16Q49-3 30 10T-8 14Q-32 9-40 2Z" fill="currentColor"/>
+      <path d="M-22-4C-5-12 1 10 24-2" stroke="#f8c18f"/>
+    </g>
+    <g id="stir">
+      <use href="#meat" transform="translate(-42 -17) rotate(16)"/><use href="#meat" x="22" y="-32"/>
+      <use href="#meat" transform="translate(52 -2) rotate(-24)"/><use href="#meat" x="-4"/>
+      <use href="#meat" transform="translate(-44 18) rotate(20)"/><use href="#meat" x="26" y="26"/>
+    </g>
+    <g id="squash">
+      <path d="M-43-15Q0 18 33-22L45-4Q-4 44-46 3Z" fill="#f79d34"/>
+      <path d="M-42 3Q-3 40 42-4" stroke="#56814b" stroke-width="6"/>
+      <path d="M-28 1Q-13 10 3 9" stroke="#ffe07f" stroke-width="5"/>
+    </g>
+  </defs>
+  <path fill="url(#cloth)" stroke="none" d="M0 0h360v248H0z"/>
+  <ellipse cx="184" cy="154" rx="130" ry="67" fill="#a5563a" opacity=".16" stroke="none"/>
+  <use href="#spark" x="57" y="56"/><use href="#spark" x="314" y="171"/>
+  <path d="M286 53l7-13m4 23 13-9M51 188l-8 9" stroke="#bd7752" stroke-width="4"/>
+  <g transform="translate(180 123)">
+    <g class="dish" id="wings">
+      <use href="#plate"/><use href="#wing" transform="translate(9 -28) rotate(10)"/>
+      <use href="#wing" transform="translate(-35 1) rotate(17)"/><use href="#wing" transform="translate(36 16) rotate(-22)"/><use href="#garnish"/>
+    </g>
+    <g class="dish" id="kungpao">
+      <use href="#plate"/><use href="#chunks"/>
+      <path stroke="#bb3429" stroke-width="9" d="M-67-25q8 16 30 16m26 28 22-5m25-41 19 12m-93 47 9-7"/><use href="#garnish"/>
+    </g>
+    <g class="dish" id="tofu">
+      <use href="#plate"/><g transform="scale(1.09 .91)" fill="#ffc56a">
+        <rect x="-47" y="-47" width="55" height="47" rx="8"/><rect x="11" y="-42" width="58" height="47" rx="8"/>
+        <rect x="-76" y="-6" width="60" height="44" rx="8"/><rect x="-12" y="5" width="62" height="43" rx="8"/>
+        <path d="M-38-34h33m26 5h32M-63 6h33m28 13h37" stroke="#fff0a5" stroke-width="6"/></g><use href="#garnish"/>
+    </g>
+    <g class="dish" id="broccoli">
+      <use href="#plate"/><use href="#floret" x="-13" y="-34"/><use href="#floret" x="37" y="-22"/>
+      <use href="#floret" transform="translate(-59 -6) rotate(-35)"/><use href="#floret" transform="translate(64 9) rotate(47)"/>
+      <use href="#floret" x="-6" y="-1"/><use href="#floret" transform="translate(-34 25) rotate(-52)"/>
+      <use href="#floret" transform="translate(22 23) rotate(28)"/>
+      <path d="M-72-12l4-3m41-26 5 2m39 43 6-3m41 4 5 2m-94 27 6-2" stroke="#fff1be" stroke-width="6"/>
+    </g>
+    <g class="dish" id="tomato">
+      <use href="#plate"/><use href="#scramble" x="-41" y="-22"/><use href="#wedge" x="7" y="-37"/>
+      <use href="#scramble" x="50" y="-17"/><use href="#wedge" x="-65" y="3"/><use href="#scramble"/>
+      <use href="#wedge" x="51" y="11"/><use href="#scramble" x="-23" y="28"/><use href="#wedge" x="17" y="27"/><use href="#garnish"/>
+    </g>
+    <g class="dish" id="greens"><use href="#plate"/><use href="#leaves"/><use href="#garnish"/></g>
+    <g class="dish" id="cucumber">
+      <use href="#plate"/><use href="#slice" x="-37" y="-16"/><use href="#slice" x="14" y="-29"/>
+      <use href="#slice" x="58" y="-5"/><use href="#slice" x="-63" y="7"/><use href="#slice" x="-7"/>
+      <use href="#slice" x="42" y="20"/><use href="#slice" x="-20" y="30"/><use href="#garnish"/>
+    </g>
+    <g class="dish" id="corn">
+      <use href="#bowl"/><use href="#cube" x="-6" y="-36"/><use href="#cube" x="58" y="-9"/>
+      <use href="#cob" transform="translate(-50 -19) rotate(24)"/><use href="#cob" transform="translate(14 0) rotate(-18)"/>
+      <path d="M-56 8l11-10 21 10-7 12-18-2ZM19-35l11-17 19 11-9 15Z" fill="#fb8f42"/><use href="#garnish" y="-17"/>
+    </g>
+    <g class="dish" id="enoki">
+      <use href="#bowl"/><use href="#scramble" x="-46" y="-23"/><use href="#scramble" x="40" y="-5"/>
+      <g stroke="#ba8b5a" fill="#fff6db"><path d="M-57 4 23-46M-52 10 50-35M-32 13 60-13M-31-2-7-41" stroke="#fff6db" stroke-width="8"/>
+        <circle cx="23" cy="-46" r="9"/><circle cx="50" cy="-35" r="8"/><circle cx="60" cy="-13" r="9"/><circle cx="-7" cy="-41" r="8"/></g>
+      <use href="#garnish" y="-14"/>
+    </g>
+    <g class="dish" id="seaweed">
+      <use href="#bowl"/><path d="M-75-22l13 18 11-27 23 22 11-31 38 29 19-27 35 27M-45 6l15-8 16 16 37-8" stroke="#426859" stroke-width="12"/>
+      <use href="#prawn" transform="translate(-37 -25) scale(.72)"/><use href="#prawn" transform="translate(34 -12) rotate(-36) scale(.8)"/>
+    </g>
+    <g class="dish" id="beef" color="#9e5334">
+      <use href="#plate"/><use href="#stir"/><path d="M-66 16q34-9 32-43M-9-37q19 18 63 9M-18 25Q32 37 57-4" stroke="#6ba73f" stroke-width="12"/>
+    </g>
+    <g class="dish" id="pork" color="#db9060">
+      <use href="#plate"/><use href="#stir"/><path d="M-71-8q33 26 62-10M-51 11Q-8 49 16 3M44-34Q12-8 62 17" stroke="#fff0cc" stroke-width="9"/><use href="#garnish"/>
+    </g>
+    <g class="dish" id="chicken">
+      <use href="#plate"/><use href="#chunks"/><use href="#cap" x="-31" y="-22"/><use href="#cap" x="39" y="-8"/><use href="#cap" x="-21" y="22"/>
+    </g>
+    <g class="dish" id="potato" color="#c87a4a">
+      <use href="#plate"/><use href="#stir"/><g fill="#ffda7b"><ellipse cx="-42" cy="-20" rx="32" ry="16"/>
+        <ellipse cx="36" cy="-9" rx="30" ry="21"/><ellipse cx="-12" cy="20" rx="34" ry="20"/></g><use href="#garnish"/>
+    </g>
+    <g class="dish" id="shrimp">
+      <use href="#plate"/><use href="#prawn" transform="translate(-40 -16) rotate(35)"/><use href="#prawn" x="14" y="-25"/>
+      <use href="#prawn" transform="translate(51 1) rotate(-65)"/><use href="#prawn" x="-53" y="14"/>
+      <use href="#prawn" transform="translate(2 18) rotate(-28)"/><use href="#garnish"/>
+    </g>
+    <g class="dish" id="cabbage">
+      <use href="#plate"/><use href="#leaves"/><path d="M-61-10q21 63 66-9T58 6M-68 5q54-63 74 4t56-36M-52 28q10-83 64-27t63-14" stroke="#ffe1a0" stroke-width="6"/>
+      <path d="M-65 1l31 13m5-42 24 13M19 21 51-3" stroke="#f38b43" stroke-width="6"/>
+    </g>
+    <g class="dish" id="eggplant" color="#956292">
+      <use href="#plate"/><use href="#stir"/><use href="#wedge" x="-34" y="-17"/><use href="#wedge" x="26" y="14"/><use href="#garnish"/>
+    </g>
+    <g class="dish" id="spinach">
+      <use href="#plate"/><use href="#leaves"/><use href="#scramble" x="-45" y="-12"/><use href="#scramble" x="18" y="-28"/>
+      <use href="#scramble" x="48" y="11"/><use href="#scramble" x="-15" y="22"/>
+    </g>
+    <g class="dish" id="pumpkin">
+      <use href="#plate"/><use href="#squash" x="4" y="-32"/><use href="#squash" x="-40" y="-5"/><use href="#squash" x="43"/>
+      <use href="#squash" x="-6" y="27"/>
+    </g>
+    <g class="dish" id="mushroom">
+      <use href="#bowl"/><ellipse cy="-15" rx="99" ry="50" fill="#fff1ce" stroke="#d8b387"/>
+      <use href="#cap" transform="translate(-43 -21) rotate(-24)"/><use href="#cap" transform="translate(31 -29) rotate(26)"/>
+      <use href="#cap" x="-1" y="1"/><use href="#garnish" y="-13"/>
+    </g>
+  </g>
+</svg>

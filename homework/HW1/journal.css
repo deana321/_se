@@ -1,0 +1,222 @@
+/* 封面的六枚手帳貼紙 */
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 14px);
+}
+.on-cover .shortcuts { width: min(89%, 674px); margin: clamp(20px, 3.4svh, 34px) auto 0; }
+.shortcuts button {
+  flex-direction: column;
+  gap: 5px;
+  min-height: 86px;
+  padding: 8px 2px;
+  border: 1.5px solid #eacfb9;
+  border-radius: 18px;
+  background: #fffef8;
+  box-shadow: 0 3px #f5e2cf;
+  font-size: clamp(14px, 1.55vw, 17px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.shortcuts .sticker { width: 40px; height: 40px; }
+.shortcuts button:nth-child(even) .sticker { transform: rotate(6deg); }
+.shortcuts button:nth-child(3) .sticker { transform: rotate(0); }
+@media (min-width: 601px) and (max-height: 845px) {
+  .on-cover { padding-block: 20px 38px; }
+  .on-cover .welcome { padding-block: 28px 38px; }
+  .on-cover .greeting { margin-top: 18px; }
+  .on-cover .greeting p { margin-top: .75em; }
+  .on-cover .kitchen-art { width: min(82%, 60svh); margin-block: 14px; }
+  .on-cover h1 { font-size: min(7.8vw, 7svh); }
+  .on-cover .shortcuts button { min-height: 76px; }
+}
+@media (max-width: 800px) {
+  .shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px 8px; }
+  .on-cover .shortcuts { width: min(88%, 430px); }
+  .shortcuts button { min-height: 70px; padding-block: 6px; gap: 3px; border-radius: 13px; font-size: clamp(13px, 3.7vw, 16px); }
+  .shortcuts .sticker { width: 33px; height: 33px; }
+  .on-cover .welcome { padding-block: 34px 38px; }
+  .on-cover .kitchen-art { margin-block: 22px; }
+}
+@media (max-width: 600px) and (max-height: 710px) {
+  .on-cover { padding-block: 14px 34px; }
+  .on-cover .welcome { padding-block: 20px 26px; }
+  .on-cover .greeting { margin-top: 16px; }
+  .on-cover .greeting p { margin-top: 10px; }
+  .on-cover .kitchen-art { margin-block: 12px; width: min(92%, 53svh); }
+  .shortcuts button { min-height: 62px; gap: 0; }
+}
+
+/* 手帳共用表單及清單 */
+dialog.journal { width: min(600px, 94%); }
+#journal-home { display: none; }
+.journal #journal-home { display: flex; margin-left: auto; color: var(--rose); font-size: 14px; min-height: 36px; padding-inline: 8px; }
+.journal .sticker { transform: none; }
+dialog .shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.journal-actions { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.journal-actions > button { flex: 1; min-height: 44px; padding-inline: 10px; }
+.menu-actions { margin: 32px auto 0; max-width: 460px; }
+#panel-body .journal-actions .primary, #panel-body .budget-form .primary { margin: 0 0 4px; }
+#panel-body .journal-note, .journal-empty { font-size: 14px; margin-top: 14px; }
+.journal-empty, .journal-success, .journal-alert { padding: 12px 14px; text-align: center; border-radius: 13px; background: #fbf3e9; }
+#panel-body .journal-success { margin-bottom: 14px; color: #3b663f; background: #e7f4de; }
+#panel-body .journal-alert { margin-bottom: 14px; color: #9f3c43; background: #ffebe8; }
+.fields, .budget-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.fields .full { grid-column: 1 / -1; }
+.journal form label { display: grid; min-width: 0; gap: 4px; font-size: 15px; }
+.journal :is(input:not([type=checkbox]), select) {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 7px 10px;
+  border: 1px solid #dfc8b9;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+}
+.journal input[type=checkbox] { accent-color: var(--rose); width: 20px; height: 20px; cursor: pointer; margin: 0; flex: none; }
+.journal-row {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+  line-height: 1.45;
+}
+.journal-row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.journal-row small { display: block; color: var(--muted); }
+.journal-row .icon { width: 16px; }
+.journal-row strong { overflow-wrap: anywhere; max-width: 44%; }
+.journal-row .expiry { background: #ffebe5; border-radius: 8px; color: #ab4138; padding: 3px 7px; }
+.stock-summary, .ledger-totals { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; font-size: 15px; }
+.stock-summary { border-radius: 14px; background: #e8f3df; color: #466343; padding: 14px; }
+.ledger-totals { margin-top: 12px; }
+.positive { color: #427442; }
+.negative { color: var(--rose); }
+.period-bar { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 15px; }
+.period-bar button { font-size: 18px; min-width: 38px; min-height: 38px; font-weight: 800; }
+.period-bar button:not(:nth-child(2)) { border-radius: 50%; background: #fff0e7; }
+.period-bar button:first-child .icon { transform: rotate(180deg); }
+.balance-card { background: #fff2ce; border-radius: 17px; padding: 14px 20px; font-size: 15px; }
+.balance-card strong { color: #417143; }
+.balance-card b { font-size: 24px; }
+.balance-card .line { flex-wrap: wrap; }
+.journal progress { appearance: none; border: none; border-radius: 12px; overflow: hidden; background: #efe5d9; --bar: #e97a79; }
+.journal progress::-webkit-progress-bar { background: #efe5d9; }
+.journal progress::-webkit-progress-value { background: var(--bar); border-radius: 12px; }
+.journal progress::-moz-progress-bar { background: var(--bar); border-radius: 12px; }
+.balance-card progress { display: block; width: 100%; height: 10px; --bar: #69a767; margin-top: 5px; }
+.balance-card.exceeded { background: #ffe9e5; }
+.exceeded strong { color: var(--rose); }
+.exceeded progress { --bar: #ed6872; }
+.expense-bar { display: grid; align-items: center; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 10px; padding-block: 5px; font-size: 15px; }
+.expense-bar progress { width: 100%; min-width: 0; height: 9px; }
+.budget-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; margin-top: 16px; }
+#panel-body .budget-form .primary { min-height: 40px; padding: 6px 15px; }
+
+/* 食譜小卡和每週行事曆 */
+.more-links { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.more-links button { background: #fff1e6; border: 1px solid var(--border); width: 100%; border-radius: 12px; min-height: 54px; }
+.more-links button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.remember { margin-top: 20px; }
+.remember input { accent-color: var(--rose); width: 19px; height: 19px; }
+.search-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.cook-item { position: relative; }
+.cook-item .favorite { top: 6px; right: 6px; width: 32px; height: 32px; }
+.cook-item .favorite .icon { width: 18px; height: 18px; }
+.cook-item .cook-card { width: 100%; height: 100%; }
+.saved-item button:first-child { overflow-wrap: anywhere; text-align: left; }
+.recipe-filters { display: flex; gap: 7px; margin-block: 14px; flex-wrap: wrap; }
+.recipe-filters button { border-radius: 12px; background: #f9f0e7; padding: 6px 12px; font-size: 15px; }
+.recipe-filters [aria-pressed=true] { color: #a13c46; background: #ffdfdf; }
+.cook-grid, .dish-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cook-card { flex-direction: column; justify-content: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.cook-card img { width: 100%; aspect-ratio: 1.8; object-fit: cover; }
+.cook-card span { padding: 0 4px 10px; font-weight: 800; }
+.cook-card small { display: block; font-weight: 600; }
+.cook-card small:first-child { color: var(--muted); }
+.journal-row img { width: 74px; border-radius: 12px; }
+.weekly-actions { margin-top: 12px; }
+.week-list { margin-top: 14px; }
+.week-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) 36px; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px dashed var(--border); }
+.weekday { text-align: center; font-size: 15px; font-weight: 800; line-height: 1.35; border-radius: 12px; background: #fbf0e5; padding: 7px 0; }
+.today .weekday { background: #ffdfd9; color: #a13c46; }
+.weekday small, .week-meal small { display: block; }
+.week-meal, .blank-meal { width: 100%; min-height: 43px; justify-content: space-between; text-align: left; line-height: 1.45; }
+.week-meal + .week-meal { margin-top: 12px; }
+.week-meal small, .blank-meal { color: var(--muted); font-size: 14px; }
+.week-meal small b { margin-left: 6px; }
+.week-meal .icon { width: 16px; }
+.add-meal { width: 36px; height: 36px; border-radius: 50%; color: var(--rose); background: #fff1ed; }
+.dish-checks { gap: 8px; }
+.journal .dish-checks label { display: flex; gap: 9px; min-height: 44px; background: #fcf5eb; border-radius: 12px; padding: 6px 10px; }
+.journal .dish-checks label:has(:checked) { background: #ffe6e2; }
+.shopping-list { margin-top: 12px; }
+.food-line { display: flex; align-items: center; gap: 10px; border-bottom: 1px dashed var(--border); }
+.food-line label { flex: 1; min-height: 52px; gap: 12px; overflow-wrap: anywhere; }
+.food-line input:checked + span { color: var(--muted); text-decoration: line-through; }
+.food-line button { color: var(--rose); width: 40px; height: 40px; }
+.journal .ingredient-list { margin-block: 13px 20px; overflow-wrap: anywhere; }
+.journal p { overflow-wrap: anywhere; }
+
+/* MyCurl：資料來源、請求內容和原始回應 */
+.curl-tabs { margin-top: 0; }
+.curl-tabs button { flex: 1; padding-inline: 4px; white-space: nowrap; }
+#curl-form .request-url { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 10px; }
+#curl-form > label { margin-top: 10px; }
+#curl-form textarea { resize: vertical; width: 100%; min-height: 52px; padding: 10px; border: 1px solid #dfc8b9; border-radius: 12px; font: 14px/1.45 Consolas, monospace; color: inherit; }
+#curl-form .primary { margin: 14px 0 18px; }
+#curl-output:not(:empty) { margin-top: 16px; scroll-margin-top: 80px; }
+.journal details { border-bottom: 1px dashed var(--border); padding: 9px 0; overflow-wrap: anywhere; }
+.journal summary { cursor: pointer; color: var(--rose); font-weight: 750; padding-block: 4px; }
+.journal pre { max-height: 300px; overflow: auto; margin: 8px 0; }
+.online-steps { white-space: pre-line; margin-block: 16px; }
+.recipe-sources { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; color: var(--rose); }
+.source-results summary img { display: inline-block; vertical-align: middle; margin-right: 9px; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+.source-results details[open] { padding-bottom: 18px; }
+.source-results button[aria-pressed=true] { background: #ffe2df; color: var(--rose); }
+.quote-total { margin-block: 12px; font-weight: 800; }
+.quote-row, .import-item { padding-block: 11px; border-bottom: 1px dashed var(--border); overflow-wrap: anywhere; }
+.quote-row .line { flex-wrap: wrap; }
+.quote-row small { color: var(--muted); }
+.quote-row label, .import-fields { margin-top: 6px; }
+.quote-row label { font-size: 14px; }
+.journal .quote-row input[data-price] { flex: 1; max-width: 145px; height: 38px; }
+.journal .import-item > label { display: flex; gap: 9px; min-height: 28px; }
+.import-fields { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (hover:hover) {
+  .shortcuts button:hover { transform: translateY(-2px); background: #fff4e1; border-color: #edaa93; }
+  button.journal-row:hover, .period-bar button:hover, .week-meal:hover, .blank-meal:hover { color: var(--rose); }
+  .cook-card:hover { border-color: var(--coral); transform: translateY(-2px); }
+}
+@media (max-width: 480px) {
+  .curl-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .import-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .import-fields label:first-child { grid-column: 1 / -1; }
+  .journal #journal-home span { display: none; }
+  .journal-actions, .journal-row { gap: 7px; }
+  .journal-actions .outline, #panel-body .journal-actions .primary { font-size: 14px; letter-spacing: 0; padding-inline: 7px; gap: 4px; }
+  .journal-row { font-size: 15px; }
+  .fields, .budget-form { gap: 10px; }
+  .stock-summary, .ledger-totals { font-size: 14px; }
+  .stock-summary, .balance-card { padding: 12px; }
+  .balance-card b { font-size: 21px; }
+  .period-bar { gap: 7px; }
+  .period-bar button { font-size: 16px; }
+  .recipe-filters { gap: 5px; }
+  .recipe-filters button { font-size: 14px; padding: 6px 8px; }
+  .cook-grid { gap: 9px; }
+  .cook-card { font-size: 15px; }
+  .week-row { gap: 8px; grid-template-columns: 48px minmax(0, 1fr) 36px; }
+  .week-meal { font-size: 15px; }
+  .week-meal small { font-size: 13px; }
+  .journal .dish-checks label { padding: 6px; font-size: 14px; line-height: 1.3; gap: 6px; }
+  .journal-actions .icon, #panel-body .journal-actions .icon { width: 17px; height: 17px; }
+}
+@media (max-width: 360px) {
+  .weekly-actions .icon, .menu-actions .icon { display: none; }
+  .recipe-filters button { font-size: 13px; padding-inline: 6px; }
+  #curl-form .fields { grid-template-columns: minmax(0, 1fr); }
+}
