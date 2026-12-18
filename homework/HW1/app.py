@@ -17,6 +17,7 @@ ADDRESS = ("127.0.0.1", 8791)
 HOST = f"{ADDRESS[0]}:{ADDRESS[1]}"
 ORIGIN = f"http://{HOST}"
 FILES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
+         ".webmanifest": "application/manifest+json", ".png": "image/png",
          ".woff2": "font/woff2", ".webp": "image/webp", ".svg": "image/svg+xml"}
 TOKEN = re.compile(r"[A-Za-z0-9!#$%&'*+.^_`|~-]+")
 

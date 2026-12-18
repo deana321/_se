@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FoodCurl">
   <title>FoodCurl｜今天想吃什麼？</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
   <link rel="icon" href="assets/egg.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="journal.css">
@@ -13,6 +18,7 @@
   <script src="preview.js" defer></script>
   <script src="journal.js" defer></script>
   <script src="curl.js" defer></script>
+  <script src="install.js" defer></script>
 </head>
 <body class="on-cover">
   <!-- 圖示放在同一份文件內，直接用 file:// 開啟也能引用。 -->
@@ -41,6 +47,8 @@
     <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4" stroke-width="2.5"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="install" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2M8 6l4-4 4 4M8 9H5v13h14V9h-3"/></symbol>
 
     <symbol id="chef" viewBox="0 0 40 40">
       <path fill="#fffef9" d="M9 24C0 23 0 9 11 10c3-9 16-9 18 0 11-1 12 13 2 14l-1 10q-11 2-20 0z"/>
@@ -164,6 +172,7 @@
         <img src="assets/kitchen.svg" alt="兔子主廚和蔬菜一起準備今天的料理" width="612" height="194">
       </picture>
       <button id="start" class="cover-only primary"><svg class="icon"><use href="#wand"/></svg><span>開始配菜</span><svg class="icon"><use href="#chevron"/></svg></button>
+      <button id="install-app" class="cover-only" hidden><svg class="icon" aria-hidden="true"><use href="#install"/></svg>安裝 FoodCurl</button>
       <div class="cover-only shortcuts" id="shortcuts" role="group" aria-label="生活手帳">
         <button data-panel="ledger"><svg class="sticker" aria-hidden="true"><use href="#diary"/></svg>生活記帳</button>
         <button data-panel="budgeting"><svg class="sticker" aria-hidden="true"><use href="#purse"/></svg>預算管理</button>

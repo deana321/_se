@@ -35,8 +35,9 @@ jobs:
       - name: Collect FoodCurl web files
         run: |
           mkdir -p _site/assets
-          cp homework/HW1/{index.html,*.css,*.js} _site/
-          cp homework/HW1/assets/{*.svg,*.woff2,CREDITS.md} _site/assets/
+          cp homework/HW1/{index.html,manifest.webmanifest,*.css,*.js} _site/
+          cp homework/HW1/assets/{*.svg,*.png,*.woff2,CREDITS.md} _site/assets/
+          sed -i "s/__FOODCURL_VERSION__/$GITHUB_SHA/" _site/sw.js
       - name: Collect HW2 web files
         run: |
           dest=_site/homework/HW2

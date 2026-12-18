@@ -175,6 +175,9 @@ body:not(.on-cover) .cover-only, .on-cover :is(.topbar, #planner, .trail) { disp
 .on-cover .kitchen-art { width: 92%; max-width: 674px; margin: clamp(18px, 3.5svh, 38px) auto; }
 #start { width: min(76%, 254px); min-height: 58px; border-radius: 32px; gap: 12px; font-size: 21px; }
 #start svg:last-child { width: 18px; height: 18px; stroke-width: 2.8; }
+#install-app { margin-top: 10px; padding-inline: 16px; min-height: 44px; color: var(--rose); font-size: 15px; font-weight: 800; }
+#install-app:not([hidden]) + #shortcuts { margin-top: 10px; }
+.install-steps .icon { display: inline-block; vertical-align: text-bottom; color: var(--rose); }
 .binding { position: absolute; top: 9%; bottom: 9%; left: calc(var(--ring) * -.32); display: flex; flex-direction: column; justify-content: space-between; }
 .binding i { width: var(--ring); aspect-ratio: 3.2; position: relative; }
 .binding i::before, .binding i::after { content: ""; position: absolute; }

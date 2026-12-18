@@ -2,6 +2,8 @@
 
 `egg.svg`、`kitchen.svg` 為此專案原有的手繪插圖。介面小圖示繪於 `index.html`。
 
+手機主畫面圖示 `icon-180.png`、`icon-192.png`、`icon-512.png` 和 `maskable-512.png` 以 `egg.svg` 搭配粉色格紋背景製作。
+
 ## 公開版料理插圖
 
 `dishes.svg` 是為 FoodCurl 繪製的原創料理插圖。以食譜代號選取 20 道菜，例如 `assets/dishes.svg#wings`。
