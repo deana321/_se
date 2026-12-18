@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 520" preserveAspectRatio="none">
+  <title>金門海岸：燕尾脊古厝、金門大橋與洋樓</title>
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#f5b478"/><stop offset="1" stop-color="#fbd8a3"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#d6dfcd"/><stop offset="1" stop-color="#8db8ae"/></linearGradient>
+    <pattern id="brick" width="21" height="10" patternUnits="userSpaceOnUse">
+      <rect width="21" height="10" fill="#c96446"/><path stroke="#eea276" stroke-width=".9" d="M0 0h21M0 5h21M4 0v5m10 0v5"/>
+    </pattern>
+    <pattern id="tile" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-22)">
+      <rect width="10" height="10" fill="#c25537"/><path stroke="#f48f5a" stroke-width="3" d="M1 0v10"/><path stroke="#933c30" stroke-width="2" d="M7 0v10"/>
+    </pattern>
+    <pattern id="trim" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#f5d8aa"/><path fill="#9e493b" d="m7 1 5 4-5 4-5-4z"/>
+    </pattern>
+    <g id="pine">
+      <path fill="none" stroke="#465e50" stroke-width="6" d="M0 0q-12-23 4-49l-1-25M-3-23l-17-20m19 7 21-19"/>
+      <path fill="#587968" d="M-31-33q-11-1-7-9t13-7q7-13 19-5 7 6-1 14zm33-9q-2-17 20-21 16-1 14 10 9 1 7 7t-41 4zM-22-59q-12-12 5-15 10-20 28-8 12-1 11 8 13 3 3 10z"/>
+      <path fill="#829365" d="M-30-66q0-8 13-8 9-17 25-9 11 0 14 9l-17 2-7 4-12-1zM8-54q12-16 28-4l-15 2zM-38-42q6-13 27-15l-7 7z"/>
+    </g>
+    <g id="window">
+      <path fill="#f4c497" d="M0 0h40v54H0z"/><path fill="#714033" d="M4 4h32v46H4z"/>
+      <path stroke="#dd9061" stroke-width="2.6" fill="none" d="M10 4v46m10-46v46M30 4v46M4 13h32M4 40h32M4 25h32M10 13l20 27m0-27L10 40"/>
+      <path stroke="#974734" stroke-width="4" d="M-3 0h46M-3 54h46"/>
+    </g>
+    <g id="home">
+      <path fill="#994433" d="M-6 95h345v128H-6z"/>
+      <path fill="url(#brick)" d="M0 107h301v108H0z"/>
+      <path fill="#e9b382" d="M0 110h301v10H0zM0 192h301v17H0z"/>
+      <path fill="#903d32" d="M98 110h105v104H98z"/>
+      <path fill="#562e2c" d="M120 138h61v76h-61z"/>
+      <path fill="#b14a32" d="M125 143h24v71h-24zm27 0h24v71h-24z"/>
+      <path stroke="#fbc078" stroke-width="2" fill="none" d="M129 148h16v31h-16zm27 0h16v31h-16z"/>
+      <path stroke="#ffe0ac" fill="none" stroke-width="6" d="M113 210v-78h74v78"/>
+      <path fill="#553031" stroke="#e6ac63" stroke-width="2" d="M130 112h41v14h-41z"/>
+      <path stroke="#ebc18e" stroke-width="3" d="M135 119h6m6 0h7m6 0h6"/>
+      <use xlink:href="#window" x="28" y="131"/><use xlink:href="#window" x="232" y="131"/>
+      <path fill="#f9d29e" d="M4 106h10v107H4zm82 0h12v107H86zm117 0h12v107h-12zm85 0h10v107h-10zM-3 213h307v7H-3z"/>
+      <path fill="#884132" d="m-5 101 44-51h246l53 51-29 10H0z"/>
+      <path fill="url(#tile)" d="M-19 94 27 40q117 34 245-2l52 56q-169 24-343 0Z"/>
+      <path fill="#8b382e" d="M-32 87q7 1 17 7 173 19 337-1l17-10-14 22q-181 23-343 0z"/>
+      <path fill="none" stroke="#f5bb7c" stroke-width="4" d="M-25 91q18 10 68 11 166 11 277-4l12-7"/>
+      <path fill="#853a32" d="M-3 0Q21 39 78 41q70 6 145 0 55-3 80-41-7 26-23 37l21-10q-12 24-52 28-113 12-194 0Q15 50-2 27l22 11Q6 26-3 0Z"/>
+      <path fill="none" stroke="#d7673e" stroke-width="6" d="M4 13q19 30 72 34 74 7 153 0 47-4 68-34"/>
+      <path fill="none" stroke="#ffcf8a" stroke-width="3" d="M9 23q20 25 62 29 85 6 161 0 47-5 59-29"/>
+      <path stroke="#8c4532" stroke-width="6" d="M7 114h88m110 0h88"/>
+      <g fill="#d7482b" stroke="#f4ab4b" stroke-width="1.5"><ellipse cx="101" cy="132" rx="9" ry="13"/><ellipse cx="200" cy="132" rx="9" ry="13"/><path d="M101 145v9m99-9v9M101 119v-8m99 8v-8"/></g>
+    </g>
+    <g id="arch">
+      <path fill="#7f4335" d="M0 56V21C0-6 36-6 36 21v35z"/>
+      <path fill="#48574e" stroke="#d68a61" stroke-width="3" d="M7 56V21C7 5 29 5 29 21v35z"/>
+      <path stroke="#e8ae79" stroke-width="2" d="M18 10v46M7 26h22M7 40h22"/>
+      <path fill="none" stroke="#f8dbaf" stroke-width="6" d="M-3 56V19a21 21 0 1 1 42 0v37"/>
+    </g>
+    <g id="row"><use xlink:href="#arch"/><use xlink:href="#arch" x="54"/><use xlink:href="#arch" x="108"/><use xlink:href="#arch" x="162"/></g>
+    <g id="cloud" fill="none" stroke="#e6b684" stroke-linecap="round" stroke-width="2">
+      <path d="M0 26h58m-30 0q16-10 26-5a19 19 0 0 1 29-7c10-24 40-15 40 4q18-10 31 7h56M70 26h61m-80 9h66m16 0h43"/>
+    </g>
+    <path id="bird" d="M0 0q11 0 15 8Q19-1 34-4 22 1 16 13 10 5 0 0" fill="#965642"/>
+    <g id="bush"><path fill="#416959" d="M0 50Q-9 27 9 26q-2-16 20-14 6-23 32-5 15-3 23 15 18-6 22 11 17-6 22 17Z"/><path stroke="#8ba17b" stroke-width="2" fill="none" d="m25 49-6-14m5 9 8-11m41 6-3-17m3 12 9-8M48 16l6 5 4-9"/></g>
+  </defs>
+  <!-- 海天與遠山 -->
+  <circle cx="1289" cy="162" r="86" fill="url(#sun)"/>
+  <g opacity=".65"><use xlink:href="#cloud" x="41" y="56"/><use xlink:href="#cloud" x="1365" y="49"/><use xlink:href="#cloud" transform="translate(318 165) scale(.7)"/><use xlink:href="#cloud" transform="translate(1020 196) scale(.8)"/></g>
+  <path stroke="#fbefda" stroke-width="7" stroke-linecap="round" d="M1173 174h98m37 20h111m-239 10h80"/>
+  <use xlink:href="#bird" x="342" y="80"/><use xlink:href="#bird" transform="translate(385 60) scale(.76)"/><use xlink:href="#bird" transform="translate(409 104) scale(.5)"/>
+  <use xlink:href="#bird" x="1134" y="117"/><use xlink:href="#bird" transform="translate(1102 94) scale(.64)"/>
+  <path fill="#efcfa5" d="M0 247q80-80 174-48t135 43q40-8 93 4t163 65l430-2q70-49 141-42t195-47q62-44 114-37t155-23v270H0Z"/>
+  <path fill="#c1c5a2" d="M0 214q120-51 215 17t196 62q44-6 115 23t173 33h207q167 1 255-57 48-31 111-26t111-27q94-57 217-46v223H0Z"/>
+  <path fill="#96ae94" d="M0 293q190-71 373 22 112 59 192 39t131 17l234 3q100-37 150-37 122 5 198-38t161-28l161-11v156H0Z"/>
+  <path fill="url(#water)" d="M0 380h1600v140H0z"/>
+  <path fill="#f5dfb6" d="M350 382h1019l-125 9-469 3-49 6h161l-46 7H501zm331 45h287l-32 4H658zm69 32h120l-60 6h-98z"/>
+  <!-- 跨海大橋 -->
+  <g stroke="#819387" fill="none">
+    <path stroke-width="5" d="M437 381q352-44 713 0M558 368v21m64-26v27m65-31v35m110-36v35m110-34v33m65-29v27m64-23v23"/>
+    <path stroke="#b28a6b" stroke-width="6" d="m723 391 9-103 10 103m110 0 10-103 9 103"/>
+    <path stroke="#c19c7a" stroke-width="1.7" d="m644 362 88-72 60 68m-123 2 63-58 39 56m-82 2 43-46 23 44m47 0 60-68 88 72m-127-4 39-56 63 58m-86-2 23-44 43 46"/>
+  </g>
+  <path stroke="#fcf0ce" fill="none" stroke-width="3" stroke-linecap="round" d="M479 410h125m-7 8h86m207-9h121m-36 9h105m-265 25h91m-298 4h94m-50 26h126m112-11h103m-192 25h176m-298 12h122"/>
+  <!-- 海岸的聚落 -->
+  <path fill="#688b75" d="M0 393q186-65 357-25 90-20 211 39l-126 34L0 460zm1600 57-361-9-180-40q86-36 163-34t141-44l237-22z"/>
+  <use xlink:href="#home" transform="translate(344 304) scale(.49)"/>
+  <use xlink:href="#home" transform="translate(1150 305) scale(.5)"/>
+  <use xlink:href="#pine" transform="translate(1119 407) scale(.82)"/>
+  <use xlink:href="#pine" transform="translate(377 395) scale(1.65)"/>
+  <use xlink:href="#pine" transform="translate(34 360) scale(2.5)"/>
+  <use xlink:href="#pine" transform="translate(1565 332) scale(2.3)"/>
+  <use xlink:href="#home" transform="translate(56 152) scale(1.21)"/>
+  <use xlink:href="#home" transform="translate(-114 256) scale(.92)"/>
+  <use xlink:href="#home" transform="translate(338 315) scale(.68)"/>
+  <!-- 右側的洋樓與塔樓 -->
+  <g transform="translate(1413 107)">
+    <path fill="#ac6045" d="M0 33h103v255H0z"/><path fill="#e49b70" d="M2 33h78v237H2z"/>
+    <path fill="#98503e" d="M-9 15h118v32H-9z"/><path fill="#efd2a6" d="M-11 22h122v7H-11zm0 19h122v9H-11zm9 62h106v7H-2zm0 53h106v7H-2z"/>
+    <path fill="#a25a40" d="M-6 0h16v21H-6zm35 0h17v21H29zm38 0h17v21H67zm28 0h13v21H95z"/>
+    <path fill="#66493e" d="M17 60h14v32H17zm32 0h14v32H49zm-32 59h14v25H17zm32 0h14v25H49zM87 62h10v29H87zm0 57h10v25H87z"/>
+  </g>
+  <g transform="translate(1254 268)">
+    <path fill="url(#brick)" d="M-18-21h234v202H-18z"/><path fill="#974b3a" d="M216-21l51 28v163l-51 11z"/>
+    <path fill="#e09a70" stroke="#ffdeb0" stroke-width="6" d="M-15-23v-20h57q17-1 25-17 32-47 64 0 8 16 25 17h57v20z"/>
+    <circle cx="99" cy="-52" r="15" fill="#a64b35" stroke="#f9d8a8" stroke-width="5"/><path fill="#f8cb8d" d="m99-62 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+    <use xlink:href="#row"/><use xlink:href="#row" y="90"/>
+    <path fill="url(#trim)" d="M-20 50h238v20H-20zM-20-20h238v10H-20zM-20 141h238v20H-20z"/>
+    <path stroke="#f9daa5" stroke-width="7" d="M-26 76h250M-26-23h250M-26 165h250"/>
+    <path stroke="#844738" stroke-width="4" d="M-23 81h245M-25-5h248M-24 172h247"/>
+  </g>
+  <use xlink:href="#home" transform="translate(1487 271) scale(.86)"/>
+  <use xlink:href="#pine" transform="translate(1217 452) scale(1.72)"/>
+  <use xlink:href="#pine" transform="translate(536 460) scale(1.22)"/>
+  <path fill="#dca373" d="M0 445h571l44 34 120 41H0zm1600 0h-430l-104 39-88 36h622z"/>
+  <path fill="#f0ca92" d="M0 457h545l-127 19 171 1 111 43H0zm1600 6h-390l-191 57h581z"/>
+  <path fill="#648566" d="M0 423q80-62 170-5l73 35q94-21 164 18t133 49H0zm1600-31q-80-44-151 25-29-31-154 24l-84 34q-82-39-166 45h555z"/>
+  <use xlink:href="#bush" transform="translate(-40 374) scale(2.2)"/><use xlink:href="#bush" transform="translate(114 431) scale(1.35)"/><use xlink:href="#bush" transform="translate(241 459) scale(1.41)"/><use xlink:href="#bush" transform="translate(447 476) scale(1.3)"/>
+  <use xlink:href="#bush" transform="translate(1070 478) scale(1.3)"/><use xlink:href="#bush" transform="translate(1244 434) scale(1.64)"/><use xlink:href="#bush" transform="translate(1404 375) scale(2.5)"/>
+  <path fill="#35584e" d="M0 425q65-6 120 45t111 27q30-13 78 23H0zm1600 20q-60-33-115 7-20 19-51 14t-71 19l-106 35h343z"/>
+</svg>
