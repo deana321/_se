@@ -1,5 +1,7 @@
 # HW2｜金門大學校務資訊系統模擬專案
 
+**[開啟線上展示版](https://deana321.github.io/_se/homework/HW2/)**：手機或電腦都能使用。點選「一鍵體驗」下方的「學生」、「教師」或「教務人員」即可開始，無須 GitHub 帳號。
+
 ## 一、網站用途
 
 這是「現代軟體工程」課程的第二次作業。網站以國立金門大學的校務流程為例，讓使用者分別扮演**學生、教師與教務人員**，體驗一筆校務資料如何由不同身分建立、處理及查詢。
@@ -185,11 +187,6 @@ const course = {
 | [js/requests.js](js/requests.js) | 選課及校務申請、撤回、審核與核准後的資料更新 |
 | [js/app.js](js/app.js) | 登入、身分導覽、頁面事件與跨分頁同步 |
 
-## 七、如何發布到 GitHub Pages（選用）
+## 七、更新線上展示版
 
-目前版本已在本機測試，尚未部署。若日後要從 `_se` 儲存庫的 `main` 分支根目錄發布：
-
-1. 將 `homework/HW2` 的完整內容提交並推送至 GitHub，保留資料夾結構。
-2. 開啟儲存庫的 **Settings → Pages → Build and deployment**。
-3. 選擇 **Deploy from a branch → main → / (root) → Save**。此設定會以整個儲存庫根目錄為網站來源。
-4. 部署成功後開啟 <https://deana321.github.io/_se/homework/HW2/>，確認登入頁、插畫、選單與課表都能正常顯示。
+將 `homework/HW2` 的變更推送到 `main` 後，[GitHub Actions](https://github.com/deana321/_se/actions/workflows/hw1-pages.yml) 會自動發布到 GitHub Pages。部署完成後，開啟 <https://deana321.github.io/_se/homework/HW2/> 即可查看新版。
