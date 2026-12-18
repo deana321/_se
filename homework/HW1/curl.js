@@ -2,6 +2,9 @@
 
 const showCurl = (() => {
   const local = location.origin === "http://127.0.0.1:8791";
+  const directNote = location.protocol === "file:"
+    ? "目前為瀏覽器直連。若網站限制跨來源請求，請雙擊 start.cmd 開啟完整模式。"
+    : "線上版由瀏覽器直接查詢，請使用允許跨來源請求的 HTTPS 網址。";
   const tabs = { online: "繁中食譜", world: "世界料理", market: "農產品行情", curl: "自訂請求" };
   const markets = { 104: "台北二", 109: "台北一", 220: "板橋區", 241: "三重區", 260: "宜蘭市", 338: "桃農",
     400: "台中市", 420: "豐原區", 648: "西螺鎮", 800: "高雄市", 830: "鳳山區", 900: "屏東市" };
@@ -263,7 +266,7 @@ const showCurl = (() => {
       `<button data-panel="${id}" aria-pressed="${id === (quote ? "market" : key)}">${label}</button>`).join("")}</div>
       <form id="curl-form">${fields(key)}
         <p class="journal-note">${local ? key === "curl" ? "預設網址會回傳你送出的資料。自訂網站由瀏覽器依跨來源規則請求。" : "透過 Python MyCurl 取得公開資料。"
-          : "目前為瀏覽器直連。若網站限制跨來源請求，請雙擊 start.cmd 開啟完整模式。"}</p>
+          : directNote}</p>
         <button class="primary">${icon("terminal")}${key === "curl" ? "送出請求" : quote ? "試算清單" : "查詢"}</button>
         ${key === "world" ? `<button type="button" class="secondary" id="random-recipe">${icon("shuffle")}隨機抽一道</button>` : ""}
         <details><summary>查看 curl 指令（PowerShell）</summary><pre id="curl-command"></pre></details>

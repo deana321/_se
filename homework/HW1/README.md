@@ -4,6 +4,8 @@
 
 ## 開啟網頁
 
+**[線上使用 FoodCurl](https://deana321.github.io/_se/)**：手機或電腦都能直接開啟，無須登入。線上版由瀏覽器直接查詢食譜與行情，自訂請求限允許跨來源連線的 HTTPS 網站。若要執行 Python MyCurl，請使用本機完整模式。
+
 **完整模式（建議）**：安裝 Python 3 後雙擊 [start.cmd](start.cmd)，或在 `homework/HW1` 執行 `python -B app.py --open`。網頁位於 <http://127.0.0.1:8791/>。保持伺服器視窗開啟，結束時在該視窗按 Ctrl+C。只使用標準函式庫，不需安裝其他套件。
 
 **離線模式**：直接雙擊 [index.html](index.html)，或在 `homework/HW1` 資料夾中開啟 PowerShell，執行：
@@ -12,7 +14,9 @@
 Start-Process .\index.html
 ```
 
-從 Git 專案根目錄 `_se` 開始時，請執行 `Start-Process .\homework\HW1\index.html`。離線模式可操作手帳和本機食譜，連網查詢會受瀏覽器跨來源限制。**兩種模式的瀏覽器資料分開保存**，建議固定用同一種方式開啟。搬移時請保留整個 HW1 資料夾。
+從 Git 專案根目錄 `_se` 開始時，請執行 `Start-Process .\homework\HW1\index.html`。離線模式可操作手帳和本機食譜，連網查詢會受瀏覽器跨來源限制。**線上、完整和離線模式的瀏覽器資料分開保存**，建議固定用同一種方式開啟。搬移時請保留整個 HW1 資料夾。
+
+**更新網站**：將 `homework/HW1` 的變更推送到 `main` 後，[GitHub Actions](https://github.com/deana321/_se/actions/workflows/hw1-pages.yml) 會自動將網頁和素材發布至 GitHub Pages。
 
 ## 分頁與 MyCurl
 
