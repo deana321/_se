@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fcfaf4">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="木音合譜">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" href="/src/art/mark.svg">
     <title>木音合譜</title>
@@ -18,6 +23,7 @@
         <button id="save" title="儲存作品"><i data-lucide="save"></i><span>儲存</span></button>
         <button id="exchange" title="匯出檔案"><i data-lucide="download"></i><span>匯出</span><i data-lucide="chevron-down" class="tiny"></i></button>
         <button id="print" title="列印樂譜"><i data-lucide="printer"></i><span>列印</span></button>
+        <button id="install" title="安裝應用程式" hidden><i data-lucide="smartphone"></i><span>安裝</span></button>
         <span class="divider"></span>
         <button class="primary" id="upload"><i data-lucide="upload"></i>匯入檔案</button>
       </div>

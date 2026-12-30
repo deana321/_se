@@ -8,6 +8,7 @@ import { $, closeDialog, dialog, drawIcons, icon, keyOptions, meterOptions, noti
 import flute from './art/flute.svg'
 import clarinet from './art/clarinet.svg'
 import sax from './art/sax.svg'
+import './install.js'
 
 let song = demo()
 let recording = null, projectId = null, dirty = false

@@ -1,8 +1,8 @@
 import {
   ArrowRight, AudioLines, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Ellipsis, FileMusic, FileUp,
   FolderOpen, Layers, Maximize, Minimize, Minus, Music, Music2, Pause, PencilLine,
-  Piano, Play, Plus, Printer, Redo2, Repeat, RotateCcw, Save, SkipBack, SkipForward,
-  SlidersHorizontal, Trash2, Undo2, Upload, Volume2, VolumeX, X, createIcons,
+  Piano, Play, Plus, Printer, Redo2, Repeat, RotateCcw, Save, Share, SkipBack, SkipForward,
+  SlidersHorizontal, Smartphone, Trash2, Undo2, Upload, Volume2, VolumeX, X, createIcons,
 } from 'lucide'
 import { keyName, keys, meters, minorKeys } from './music.js'
 
@@ -11,8 +11,8 @@ export const icon = name => `<i data-lucide="${name}"></i>`
 const icons = {
   ArrowRight, AudioLines, Check, ChevronDown, ChevronLeft, ChevronRight, Download, Ellipsis, FileMusic, FileUp,
   FolderOpen, Layers, Maximize, Minimize, Minus, Music, Music2, Pause, PencilLine,
-  Piano, Play, Plus, Printer, Redo2, Repeat, RotateCcw, Save, SkipBack, SkipForward,
-  SlidersHorizontal, Trash2, Undo2, Upload, Volume2, VolumeX, X,
+  Piano, Play, Plus, Printer, Redo2, Repeat, RotateCcw, Save, Share, SkipBack, SkipForward,
+  SlidersHorizontal, Smartphone, Trash2, Undo2, Upload, Volume2, VolumeX, X,
 }
 export function drawIcons() {
   createIcons({ icons, nameAttr: 'data-lucide' })
