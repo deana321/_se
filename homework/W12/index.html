@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大二生活規劃書｜把混亂日常變成可控系統的行動手冊</title>
+  <meta name="description" content="寫給大二生的線上行動手冊：租屋、家務、生活費、課業、社團與實習，12 章步驟、表格與檢核表，今天看、今天用。">
+  <meta name="theme-color" content="#1f6f5c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6f5c'/%3E%3Cpath d='M18 16h20a8 8 0 0 1 8 8v24H26a8 8 0 0 1-8-8V16z' fill='none' stroke='%23f7f3ea' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 26h12M26 34h12' stroke='%23f7f3ea' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/marked.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="is-home">
+
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <div class="read-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="開啟目錄" aria-controls="sidebar" aria-expanded="false">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+
+      <a class="brand" href="#/" aria-label="大二生活規劃書｜回到首頁">
+        <span class="brand-mark"><svg class="icon"><use href="#i-book"/></svg></span>
+        <span class="brand-text"><strong>大二生活規劃書</strong><small>把混亂日常變成可控系統</small></span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="search-trigger" id="searchOpen" aria-label="搜尋全書">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <span>搜尋全書</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <div class="font-controls" role="group" aria-label="調整字級">
+          <button type="button" class="icon-btn small" id="fontDown" aria-label="縮小字級">A-</button>
+          <button type="button" class="icon-btn small" id="fontUp" aria-label="放大字級">A+</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色模式" title="切換深色／淺色模式">
+          <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="overlay" id="overlay" hidden></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="全書目錄">
+      <div class="sidebar-head">
+        <p class="sidebar-title">全書目錄</p>
+        <p class="read-summary"><span id="readSummaryText">已讀 0 / 0 章</span></p>
+        <div class="read-summary-bar"><span id="readSummaryBar"></span></div>
+      </div>
+      <div class="bookmark-list" id="bookmarkList" hidden>
+        <p class="sidebar-group-title">我的書籤</p>
+        <div id="bookmarkItems"></div>
+      </div>
+      <nav class="book-nav" id="bookNav" aria-label="章節"></nav>
+      <div class="sidebar-foot">
+        <p>2026 年版 · 免費線上閱讀</p>
+        <p>所有勾選與書籤只存在你的瀏覽器。</p>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+
+      <div id="homeView">
+
+        <section class="hero">
+          <div class="hero-inner">
+            <p class="eyebrow">2026 版 · 大二生行動手冊</p>
+            <h1>大二生活規劃書</h1>
+            <p class="hero-sub">把混亂日常變成可控系統的行動手冊</p>
+            <p class="hero-desc">不講雞湯，只給步驟、表格、檢核表。租屋、家務、生活費、課業、社團與實習，每一章都能「今天看、今天用」。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#/preface">開始閱讀</a>
+              <a class="btn btn-ghost" id="continueBtn" href="#/ch01" hidden>繼續上次閱讀</a>
+              <button type="button" class="btn btn-ghost" id="heroSearch">搜尋全書</button>
+            </div>
+            <dl class="hero-stats">
+              <div><dt>12</dt><dd>章行動指南</dd></div>
+              <div><dt>22</dt><dd>張可直接抄的表格</dd></div>
+              <div><dt>4</dt><dd>條生活路徑</dd></div>
+              <div><dt>0</dt><dd>元，線上自由閱讀</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="section quick-paths" aria-labelledby="pathsTitle">
+          <div class="section-head">
+            <p class="eyebrow">時間不夠先看這裡</p>
+            <h2 id="pathsTitle">選一條路徑，今天就能開始</h2>
+          </div>
+          <div class="path-grid">
+            <article class="path-card">
+              <p class="path-tag">路徑 A</p>
+              <h3>外宿版：先算清楚再開學</h3>
+              <p>外宿、合租、剛搬出宿舍的人，先把學期、租屋、生活費與家務鎖住。</p>
+              <ol class="path-steps">
+                <li><a href="#/ch01"><span>01</span>學期倒推：30 分鐘攤開整學期大事</a></li>
+                <li><a href="#/ch03"><span>03</span>租屋：總成本、看屋與公約</a></li>
+                <li><a href="#/ch07"><span>07</span>生活費：四袋法與打工時數</a></li>
+                <li><a href="#/ch04"><span>04</span>家務 SOP：洗衣、冰箱、庫存</a></li>
+              </ol>
+            </article>
+            <article class="path-card">
+              <p class="path-tag">路徑 B</p>
+              <h3>住家／通勤版：先鎖錢與時間</h3>
+              <p>住家裡、通勤、沒機車的人，先搞定生活費、作息與交通採買。</p>
+              <ol class="path-steps">
+                <li><a href="#/ch01"><span>01</span>學期倒推＋Ch07 生活費：先鎖錢</a></li>
+                <li><a href="#/ch06"><span>06</span>6.6 通勤版＋Ch02 作息：先鎖時間</a></li>
+                <li><a href="#/ch04"><span>04</span>家務精簡版：庫存＋帳單</a></li>
+                <li><a href="#/ch10"><span>10</span>有餘力再讀：救 GPA</a></li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section class="section chapters-section" id="chapters" aria-labelledby="chaptersTitle">
+          <div class="section-head">
+            <p class="eyebrow">完整目錄</p>
+            <h2 id="chaptersTitle">四部 12 章，從混亂到可控</h2>
+          </div>
+          <div id="chapterGrid"></div>
+        </section>
+
+        <section class="section features-section" aria-labelledby="featuresTitle">
+          <div class="section-head">
+            <p class="eyebrow">網站功能</p>
+            <h2 id="featuresTitle">為「看得下去、做得到」而設計</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h3>章節導覽與閱讀進度</h3>
+              <p>側邊目錄依四部整理，顯示已讀章數與進度條；捲到章節尾端自動標記已讀。</p>
+            </article>
+            <article class="feature-card">
+              <h3>全文搜尋</h3>
+              <p>一次搜尋 12 章與附錄，按 Ctrl／⌘ + K 開啟，點結果直接跳到該章並標記關鍵字。</p>
+            </article>
+            <article class="feature-card">
+              <h3>互動檢核清單</h3>
+              <p>書中的待辦清單可以直接勾選，狀態自動存在瀏覽器，重新整理也不會消失。</p>
+            </article>
+            <article class="feature-card">
+              <h3>書籤與分享連結</h3>
+              <p>收藏常翻的章節、複製目前章節網址，傳給室友或分組夥伴就能直接打開同一頁。</p>
+            </article>
+            <article class="feature-card">
+              <h3>夜間模式與字級調整</h3>
+              <p>深色／淺色主題一鍵切換，字級可放大縮小，手機、平板、電腦都好讀。</p>
+            </article>
+            <article class="feature-card">
+              <h3>列印與存 PDF</h3>
+              <p>緊急求助卡、檢核表與模板庫可直接列印或存成 PDF，貼在門上、帶去影印店都行。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="emergency-banner">
+          <div>
+            <p class="eyebrow">半夜出事不用翻全書</p>
+            <h2>緊急求助：電話＋流程一頁卡</h2>
+            <p>遇到租屋糾紛、詐騙、意外或心理支持需求時，先打開這一頁。</p>
+          </div>
+          <a class="btn btn-light" href="#/emergency">打開緊急求助卡</a>
+        </section>
+
+        <footer class="site-footer">
+          <p><strong>大二生活規劃書</strong> · 把混亂日常變成可控系統的行動手冊</p>
+          <p>2026 年版，法規與物價以查證日 2026-12-07 為準。內容僅供生活規劃參考。</p>
+        </footer>
+      </div>
+
+      <div id="readerView" hidden>
+        <div class="reader-layout">
+          <article class="reader">
+            <p class="chapter-kicker" id="chapterKicker"></p>
+            <div class="reader-toolbar">
+              <span class="reading-meta" id="readingMeta"></span>
+              <div class="toolbar-actions">
+                <span class="check-status" id="checkStatus"></span>
+                <button type="button" class="tool-btn" id="bookmarkBtn" aria-pressed="false">
+                  <svg class="icon"><use href="#i-bookmark"/></svg><span>加入書籤</span>
+                </button>
+                <button type="button" class="tool-btn" id="shareBtn">
+                  <svg class="icon"><use href="#i-link"/></svg><span>複製連結</span>
+                </button>
+                <button type="button" class="tool-btn" id="printBtn">
+                  <svg class="icon"><use href="#i-print"/></svg><span>列印</span>
+                </button>
+              </div>
+            </div>
+
+            <details class="mobile-toc" id="mobileToc" hidden>
+              <summary>本章目錄</summary>
+              <div id="mobileTocList"></div>
+            </details>
+
+            <div class="chapter-content" id="chapterContent" aria-live="polite"></div>
+
+            <nav class="pager" id="pager" aria-label="上一章與下一章"></nav>
+          </article>
+
+          <aside class="toc-rail" id="tocRail" aria-label="本章目錄">
+            <p class="toc-title">本章目錄</p>
+            <div id="tocList"></div>
+          </aside>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" aria-label="回到頂端" title="回到頂端" hidden>
+    <svg class="icon"><use href="#i-up"/></svg>
+  </button>
+
+  <dialog class="search-dialog" id="searchDialog" aria-labelledby="searchTitle">
+    <div class="search-box">
+      <div class="search-head">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input type="search" id="searchInput" placeholder="搜尋章節、表格、關鍵字…" autocomplete="off" spellcheck="false" aria-label="搜尋全書">
+        <button type="button" class="icon-btn small" id="searchClose" aria-label="關閉搜尋">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="search-status" id="searchStatus" aria-live="polite"></div>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="搜尋結果"></div>
+      <div class="search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span>
+        <span><kbd>Enter</kbd> 開啟</span>
+        <span><kbd>Esc</kbd> 關閉</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
