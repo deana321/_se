@@ -4,6 +4,15 @@
   "description": "Create a diary-friendly month grid with adjacent dates, Sunday or Monday start, and a local today marker. 手帳月曆產生器。",
   "keywords": ["calendar", "month-grid", "diary", "planner", "typescript"],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deana321/_se.git",
+    "directory": "homework/W10"
+  },
+  "homepage": "https://github.com/deana321/_se/tree/main/homework/W10#readme",
+  "bugs": {
+    "url": "https://github.com/deana321/_se/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
