@@ -1,163 +1,162 @@
 use axum::{
-    extract::State,
-    response::IntoResponse,
-    routing::{get, post, put},
-    Router,
+    extract::{Path, State},
+    http::StatusCode,
+    response::{IntoResponse, Response},
+    routing::{delete, get, post, put},
+    Json, Router,
 };
-use sqlx::SqlitePool;
-use tower_http::cors::{Any, CorsLayer};
+use chrono::NaiveDate;
+use serde::Deserialize;
+use serde_json::{json, Value};
+use sqlx::{postgres::PgConnectOptions, PgPool};
+use std::time::Instant;
 
-mod db;
-mod logic;
-mod models;
-mod routes;
+mod garments;
+
+type Result<T> = std::result::Result<T, Error>;
+
+struct Error(StatusCode, &'static str);
+
+impl IntoResponse for Error {
+    fn into_response(self) -> Response {
+        (self.0, Json(json!({"error": self.1}))).into_response()
+    }
+}
+
+impl From<sqlx::Error> for Error {
+    fn from(err: sqlx::Error) -> Self {
+        if let Some(db) = err.as_database_error() {
+            if db.is_foreign_key_violation() {
+                return Error(
+                    StatusCode::CONFLICT,
+                    "單品或造型仍在使用中，請先解除關聯，或重新整理資料。",
+                );
+            }
+            if db.is_check_violation()
+                || db.is_unique_violation()
+                || db.code().as_deref() == Some("22001")
+            {
+                return Error(
+                    StatusCode::BAD_REQUEST,
+                    "請確認名稱、分類與日期是否正確，未來日期不能標記為已穿。",
+                );
+            }
+        }
+        eprintln!("{err}");
+        Error(StatusCode::SERVICE_UNAVAILABLE, "資料庫暫時無法使用")
+    }
+}
+
+async fn ping(State(pool): State<PgPool>) -> Result<Json<Value>> {
+    let start = Instant::now();
+    let count: i64 = sqlx::query_scalar("SELECT count(*) FROM garments")
+        .fetch_one(&pool)
+        .await?;
+    Ok(Json(
+        json!({"status":"ok", "db":"postgresql", "items":count, "latency_ms":start.elapsed().as_millis()}),
+    ))
+}
+
+async fn wardrobe(State(pool): State<PgPool>) -> Result<Json<Value>> {
+    // One snapshot. Uploaded image bytes are served separately, not in this list.
+    let data = sqlx::query_scalar(include_str!("wardrobe.sql"))
+        .fetch_one(&pool)
+        .await?;
+    Ok(Json(data))
+}
+
+#[derive(Deserialize)]
+struct Look {
+    name: String,
+    items: Vec<i32>,
+}
+
+async fn save_look(State(pool): State<PgPool>, Json(look): Json<Look>) -> Result<Json<Value>> {
+    if !(1..=6).contains(&look.items.len()) {
+        return Err(Error(StatusCode::BAD_REQUEST, "請選擇一至六件單品"));
+    }
+    let mut tx = pool.begin().await?;
+    let id: i32 = sqlx::query_scalar("INSERT INTO looks (name) VALUES ($1) RETURNING id")
+        .bind(look.name.trim())
+        .fetch_one(&mut *tx)
+        .await?;
+    let n = sqlx::query(
+        "INSERT INTO look_items (look_id, garment_id, category)
+                         SELECT $1, id, category FROM garments WHERE id = ANY($2)",
+    )
+    .bind(id)
+    .bind(&look.items)
+    .execute(&mut *tx)
+    .await?
+    .rows_affected();
+    if n != look.items.len() as u64 {
+        return Err(Error(StatusCode::BAD_REQUEST, "有重複或已移除的單品"));
+    }
+    tx.commit().await?;
+    Ok(Json(json!({"id":id})))
+}
+
+async fn remove_look(State(pool): State<PgPool>, Path(id): Path<i32>) -> Result<StatusCode> {
+    sqlx::query("DELETE FROM looks WHERE id=$1")
+        .bind(id)
+        .execute(&pool)
+        .await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize)]
+struct Plan {
+    look_id: i32,
+    worn: bool,
+}
+
+async fn schedule(
+    State(pool): State<PgPool>,
+    Path(day): Path<NaiveDate>,
+    Json(plan): Json<Plan>,
+) -> Result<StatusCode> {
+    sqlx::query(
+        "INSERT INTO calendar (day, look_id, worn) VALUES ($1, $2, $3)
+                 ON CONFLICT (day) DO UPDATE SET look_id=EXCLUDED.look_id, worn=EXCLUDED.worn",
+    )
+    .bind(day)
+    .bind(plan.look_id)
+    .bind(plan.worn)
+    .execute(&pool)
+    .await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+async fn unschedule(State(pool): State<PgPool>, Path(day): Path<NaiveDate>) -> Result<StatusCode> {
+    sqlx::query("DELETE FROM calendar WHERE day=$1")
+        .bind(day)
+        .execute(&pool)
+        .await?;
+    Ok(StatusCode::NO_CONTENT)
+}
 
 #[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    tracing_subscriber::fmt::init();
-    let database_url =
-        std::env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite://sololife.db".into());
-    let port: u16 = std::env::var("PORT")
-        .ok()
-        .and_then(|s| s.parse().ok())
-        .unwrap_or(3000);
-    let pool = db::create_pool(&database_url).await?;
-    let cors = CorsLayer::new()
-        .allow_origin(Any)
-        .allow_methods(Any)
-        .allow_headers(Any);
-
+async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
+    // PgConnectOptions uses the same PG* environment variables as psycopg.
+    let pool = PgPool::connect_with(PgConnectOptions::new()).await?;
     let app = Router::new()
-        .route("/api/health", get(health))
-        .route("/api/db-ping", get(db_ping))
-        // transactions
-        .route("/api/transactions", get(routes::transactions::list).post(routes::transactions::create))
         .route(
-            "/api/transactions/:id",
-            put(routes::transactions::update).delete(routes::transactions::remove),
+            "/api/health",
+            get(|| async { Json(json!({"status":"ok", "service":"rust-axum"})) }),
         )
-        .route("/api/budget", get(routes::transactions::get_budget).put(routes::transactions::put_budget))
-        .route("/api/statistics", get(routes::transactions::statistics))
-        .route("/api/dashboard", get(routes::transactions::dashboard))
-        // fridge
-        .route("/api/ingredients", get(routes::fridge::list).post(routes::fridge::create))
+        .route("/api/db-ping", get(ping))
+        .route("/api/wardrobe", get(wardrobe))
+        .route("/api/items", post(garments::create))
         .route(
-            "/api/ingredients/:id",
-            put(routes::fridge::update).delete(routes::fridge::remove),
+            "/api/items/:id",
+            put(garments::update).delete(garments::remove),
         )
-        .route("/api/ingredients/:id/adjust", post(routes::fridge::adjust))
-        // recipes
-        .route("/api/recipes", get(routes::recipes::list).post(routes::recipes::create))
-        .route("/api/recipes/recommendations", get(routes::recipes::recommendations))
-        .route(
-            "/api/recipes/:id",
-            get(routes::recipes::get_one)
-                .put(routes::recipes::update)
-                .delete(routes::recipes::remove),
-        )
-        .route("/api/cooking/complete", post(routes::recipes::complete_cooking))
-        // meal plans
-        .route("/api/meal-plans", get(routes::plans::list_plans).post(routes::plans::create_plan))
-        .route(
-            "/api/meal-plans/:id",
-            put(routes::plans::update_plan).delete(routes::plans::delete_plan),
-        )
-        // shopping
-        .route(
-            "/api/shopping-list",
-            get(routes::plans::list_shopping).post(routes::plans::create_shopping),
-        )
-        .route(
-            "/api/shopping-list/:id",
-            put(routes::plans::update_shopping).delete(routes::plans::delete_shopping),
-        )
-        .route("/api/shopping-list/generate", post(routes::plans::generate))
-        .route("/api/purchases", post(routes::plans::complete_purchase))
-        // test reports + test-only reset
-        .route("/api/test-reports", get(test_reports))
-        .route("/api/test/reset", post(test_reset))
-        .layer(cors)
+        .route("/api/items/:id/photo", get(garments::photo))
+        .route("/api/looks", post(save_look))
+        .route("/api/looks/:id", delete(remove_look))
+        .route("/api/calendar/:day", put(schedule).delete(unschedule))
         .with_state(pool);
-
-    let addr = format!("0.0.0.0:{port}");
-    let listener = tokio::net::TcpListener::bind(&addr).await?;
-    tracing::info!("SoloLife server on {addr}");
+    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await?;
     axum::serve(listener, app).await?;
     Ok(())
-}
-
-async fn health(State(pool): axum::extract::State<SqlitePool>) -> axum::Json<serde_json::Value> {
-    let db_ok = sqlx::query_scalar::<_, i64>("SELECT 1")
-        .fetch_one(&pool)
-        .await
-        .is_ok();
-    let now = chrono::Local::now().to_rfc3339();
-    let pg_configured = !std::env::var("POSTGRES_URL").unwrap_or_default().is_empty();
-    axum::Json(serde_json::json!({
-        "status": if db_ok { "ok" } else { "fail" },
-        "service": "rust-axum",
-        "db": "sqlite",
-        "db_ok": db_ok,
-        "postgres_configured": pg_configured,
-        "time": now,
-    }))
-}
-
-async fn db_ping(State(pool): axum::extract::State<SqlitePool>) -> axum::Json<serde_json::Value> {
-    let start = std::time::Instant::now();
-    let ok = sqlx::query_scalar::<_, i64>("SELECT 1")
-        .fetch_one(&pool)
-        .await
-        .is_ok();
-    axum::Json(serde_json::json!({
-        "status": if ok { "ok" } else { "fail" },
-        "db": "sqlite",
-        "latency_ms": start.elapsed().as_millis() as i64,
-    }))
-}
-
-async fn test_reports() -> axum::Json<serde_json::Value> {
-    use std::path::Path;
-    let mut out = serde_json::Map::new();
-    for key in ["unit", "system", "e2e"] {
-        let p = format!("reports/{key}.json");
-        if Path::new(&p).exists() {
-            match std::fs::read_to_string(&p) {
-                Ok(s) => {
-                    out.insert(
-                        key.to_string(),
-                        serde_json::from_str(&s).unwrap_or(serde_json::Value::Null),
-                    );
-                }
-                Err(_) => {
-                    out.insert(key.to_string(), serde_json::Value::Null);
-                }
-            }
-        } else {
-            out.insert(key.to_string(), serde_json::Value::Null);
-        }
-    }
-    axum::Json(serde_json::Value::Object(out))
-}
-
-async fn test_reset(
-    axum::extract::State(pool): axum::extract::State<SqlitePool>,
-) -> impl axum::response::IntoResponse {
-    if std::env::var("ALLOW_TEST_RESET").unwrap_or_default() != "1" {
-        return (axum::http::StatusCode::FORBIDDEN, "not allowed").into_response();
-    }
-    for t in [
-        "cooking_logs",
-        "purchases",
-        "shopping_items",
-        "meal_plans",
-        "transactions",
-        "ingredients",
-    ] {
-        sqlx::query(&format!("DELETE FROM {t}"))
-            .execute(&pool)
-            .await
-            .ok();
-    }
-    (axum::http::StatusCode::OK, axum::Json(serde_json::json!({"ok": true}))).into_response()
 }

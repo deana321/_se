@@ -1,74 +1,71 @@
+x-connection: &connection
+  PGHOST: db
+  PGUSER: forme
+  PGPASSWORD: ${FORME_DB_PASSWORD:-forme-local}
+  PGDATABASE: forme
+
+x-probe: &probe
+  interval: 5s
+  timeout: 4s
+  retries: 12
+  start_period: 5s
+
 services:
   db:
-    image: postgres:15-alpine
-    env_file:
-      - .env
+    image: postgres:16-alpine
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-sololife}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sololife}
-      POSTGRES_DB: ${POSTGRES_DB:-sololife}
+      POSTGRES_DB: forme
+      POSTGRES_USER: forme
+      POSTGRES_PASSWORD: ${FORME_DB_PASSWORD:-forme-local}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - forme_pgdata:/var/lib/postgresql/data
+      - ./postgres:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sololife"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      <<: *probe
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "forme", "-d", "forme"]
 
   backend:
     build: ./server
-    env_file:
-      - .env
-    environment:
-      DATABASE_URL: "sqlite:///app/data/sololife.db"
-      POSTGRES_URL: ${POSTGRES_URL:-postgres://sololife:sololife@db:5432/sololife}
-      PORT: "3000"
-      ALLOW_TEST_RESET: "0"
-    volumes:
-      - sololife_data:/app/data
-      - ./reports:/app/reports
+    restart: unless-stopped
+    environment: *connection
     depends_on:
-      db:
-        condition: service_healthy
+      db: { condition: service_healthy }
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health | grep -q ok || exit 1"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
-
-  frontend:
-    build:
-      context: ./client
-      args:
-        VITE_API_URL: ""
-    depends_on:
-      - backend
+      <<: *probe
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/db-ping"]
 
   python:
     build: ./python
-    env_file:
-      - .env
-    environment:
-      POSTGRES_URL: ${POSTGRES_URL:-postgres://sololife:sololife@db:5432/sololife}
+    restart: unless-stopped
+    environment: *connection
     depends_on:
-      db:
-        condition: service_healthy
+      db: { condition: service_healthy }
+    healthcheck:
+      <<: *probe
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+
+  frontend:
+    build: ./client
+    restart: unless-stopped
+    healthcheck:
+      <<: *probe
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/frontend-health"]
 
   nginx:
     image: nginx:alpine
+    restart: unless-stopped
     ports:
-      - "80:80"
+      - "127.0.0.1:${FORME_PORT:-80}:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
-      frontend:
-        condition: service_started
-      backend:
-        condition: service_healthy
-      python:
-        condition: service_started
-    restart: unless-stopped
+      backend: { condition: service_healthy }
+      python: { condition: service_healthy }
+      frontend: { condition: service_healthy }
+    healthcheck:
+      <<: *probe
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/nginx-health"]
 
 volumes:
-  pgdata:
-  sololife_data:
+  forme_pgdata:

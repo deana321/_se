@@ -6,7 +6,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['html', { open: 'never' }], ['json', { outputFile: '../../reports/e2e.json' }], ['list']],
   use: {
-    baseURL: process.env.BASE_URL || 'http://localhost:5173',
+    baseURL: process.env.BASE_URL || 'http://localhost',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
