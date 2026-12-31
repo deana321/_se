@@ -1,6 +1,11 @@
+import { staticRequest } from './staticApi';
+
+export const STATIC = import.meta.env.VITE_STATIC === '1';
+
 export function request<T>(url: string): Promise<T>;
 export function request<T>(url: string, method: string, body?: unknown): Promise<T | undefined>;
 export async function request<T>(url: string, method = 'GET', body?: unknown): Promise<T | undefined> {
+  if (STATIC) return staticRequest<T>(url, method, body);
   const response = await fetch(url, {
     method, signal: AbortSignal.timeout(15000), cache: 'no-store',
     headers: body ? { 'Content-Type': 'application/json' } : {},

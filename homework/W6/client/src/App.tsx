@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Link, NavLink, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Link, NavLink, Route, Routes } from 'react-router-dom';
 import { Box, Plus } from 'lucide-react';
 import { ClosetContext } from './components/shared';
 import ItemEditor from './components/ItemEditor';
@@ -8,7 +8,7 @@ import Lookbook from './pages/Lookbook';
 import Calendar from './pages/Calendar';
 import Insights from './pages/Insights';
 import DockerStatus from './pages/DockerStatus';
-import { request } from './services/api';
+import { request, STATIC } from './services/api';
 import { type Draft, type Item, type Wardrobe } from './types';
 
 const nav = [['/', '穿搭工作台'], ['/wardrobe', '我的衣櫃'], ['/looks', '造型簿'], ['/calendar', '穿搭日曆'], ['/stats', '穿搭統計']];
@@ -31,7 +31,7 @@ export default function App() {
     request<Wardrobe>('/api/wardrobe').then(d => {
       if (!live) return;
       setData(d);
-      const picks = d.items.filter(i => cover.some(key => i.image === `/catalog/${key}.webp`));
+      const picks = d.items.filter(i => cover.some(key => i.image.endsWith(`/catalog/${key}.webp`)));
       setDraft({ name: '', items: picks.map(i => i.id) });
     }).catch(() => { if (live) setFailed(true); });
     return () => { live = false; clearTimeout(timer.current); };
@@ -64,7 +64,8 @@ export default function App() {
     </Routes>
     : <div className="empty">{failed ? <>無法更新衣櫃，請確認服務狀態。<button className="primary" onClick={() => location.reload()}>重新載入</button></> : '載入衣櫃中…'}</div>;
 
-  return <BrowserRouter>
+  const Router = STATIC ? HashRouter : BrowserRouter;
+  return <Router>
     <header className="mast"><div className="wrap">
       <Link className="brand" to="/">FORME</Link>
       <nav>{nav.map(([path, label]) => <NavLink key={path} to={path}>{label}</NavLink>)}</nav>
@@ -80,5 +81,5 @@ export default function App() {
       </ClosetContext.Provider>
     </main>
     {toast && <div className="toast" role="status">{toast}</div>}
-  </BrowserRouter>;
+  </Router>;
 }

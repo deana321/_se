@@ -2,6 +2,12 @@
 
 FORME 是一套韓系簡約風的個人穿搭管理網頁，以 Docker Compose 一鍵啟動 5 容器微服務架構（Nginx / React / Rust / Python / PostgreSQL）。從上傳自己的衣物、在工作台搭配造型、收藏到造型簿、排入穿搭日曆，到統計常穿單品與顏色，全部在瀏覽器完成。
 
+## 線上展示版
+
+<https://deana321.github.io/_se/homework/W6/>
+
+GitHub Pages 只提供靜態網頁，此展示版以前端搭配瀏覽器 `localStorage` 模擬後端 API（內建 35 件目錄單品、2 套造型與日曆範例），任何人開啟網址即可直接操作；資料存在各自的瀏覽器，不會互相影響。完整 5 容器版本請下載專案後依下方「快速開始」啟動 Docker。
+
 ---
 
 ## 網頁功能

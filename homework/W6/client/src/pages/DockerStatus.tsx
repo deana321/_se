@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { Heading } from '../components/shared';
+import { STATIC } from '../services/api';
 
 const services = [
   { name: 'Nginx', info: '網頁入口與反向代理 · 80', url: '/nginx-health', test: (text: string) => text.trim() === 'ok' },
@@ -25,6 +26,7 @@ export default function DockerStatus() {
   const [updated, setUpdated] = useState('');
   const [version, refresh] = useState(0);
   useEffect(() => {
+    if (STATIC) return;
     let active = true;
     async function check() {
       const checks = await Promise.all(services.map(probe));
@@ -34,6 +36,18 @@ export default function DockerStatus() {
     const timer = window.setInterval(check, 10000);
     return () => { active = false; clearInterval(timer); };
   }, [version]);
+  if (STATIC) return <>
+    <Heading title="Docker" accent="Status" label="容器系統" />
+    <div className="row service-bar"><h2>靜態展示模式</h2><small>GitHub Pages 不執行 Docker 容器</small></div>
+    {services.map(s => <div className="service" key={s.name}>
+      <strong>{s.name}</strong><span>{s.info}</span><code>{s.url}</code>
+      <span className="online">● 靜態展示</span>
+    </div>)}
+    <div className="architecture"><h2>說明</h2>
+      <p>線上版為純前端展示，資料儲存在各自的瀏覽器（localStorage），可自由操作新增單品、搭配造型與安排日曆。</p>
+      <p>完整 5 容器系統請下載 GitHub 專案後執行 <code>docker compose up -d --build</code>。</p>
+    </div>
+  </>;
   return <>
     <Heading title="Docker" accent="Status" label="容器系統"><button className="outline" onClick={() => refresh(version + 1)}><RefreshCw size={15}/>重新檢查</button></Heading>
     <div className="row service-bar"><h2>{updated ? `${results.filter(Boolean).length} / 5 服務可連線` : '檢查中…'}</h2><small>每 10 秒更新 · {updated}</small></div>
