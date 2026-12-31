@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "life-atelier",
+  "compatibility_date": "2026-11-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./worker/index.ts",
+  "upload_source_maps": true,
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "life-atelier-db",
+      "database_id": "a44fa4c7-0bdf-4fa4-a2ff-a707e82d806d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "life-atelier-files"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Life Atelier",
+    "TIMEZONE": "Asia/Taipei",
+    "PUBLIC_MODE": "demo-only"
+  }
+}

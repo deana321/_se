@@ -1,0 +1,47 @@
+{
+  "name": "life-atelier",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Life Atelier 個人生活設計室 — Y2K 復古電腦桌面電子手帳 (React + Cloudflare Workers + D1 + R2)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "dev:worker": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply life-atelier-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply life-atelier-db --remote",
+    "db:create": "wrangler d1 create life-atelier-db",
+    "r2:create": "wrangler r2 bucket create life-atelier-files",
+    "admin:init": "wrangler d1 execute life-atelier-db --remote --file=./scripts/admin-init.sql",
+    "test": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.worker.json",
+    "typecheck": "tsc -b",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0",
+    "konva": "^9.3.18",
+    "react-konva": "^19.0.3",
+    "jszip": "^3.10.1",
+    "jspdf": "^2.5.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.8.0",
+    "@cloudflare/workers-types": "^5.20261104.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "wrangler": "^4.28.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

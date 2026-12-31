@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.dev.vars*
+.wrangler/
+# Cloudflare
+.wrangler/
+# env secrets — 絕不可提交機密
+.dev.vars
+.dev.vars.*
+# build
+dist/
+# OS
+.DS_Store
+Thumbs.db
+# logs
+*.log
+npm-debug.log*
