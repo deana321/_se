@@ -1,112 +1,88 @@
-# W13：我看懂了 Lean 在證明什麼？為何那樣就算證明完畢？
+# Lean 邏輯證明 Demo（W13）
 
-> 一句話：Lean 把「命題」當成「型別」，把「證明」當成「住在那個型別裡的程式」。
-> 證明完畢 = 交出型別正確的程式，通過 kernel 型別檢查，且沒有 `sorry`、公理乾淨。
+> 用 Lean 4 實際證明「為什麼那樣就算證明完畢」：命題是型別、證明是程式，通過 kernel 型別檢查、沒有 `sorry`、公理清單乾淨，才算證完。
 
-本目錄有兩個檔案：`README.md`（本文件，講觀念）與 `LogicDemo.lean`（自包含實作，不依賴 Mathlib，只需 Lean 本體，`lean-toolchain` 為 `v4.36.0`，對應 minilib `v1.165` 的 `Minilib/Logic.lean`）。
+本專案是一個**自包含的 Lean 4 邏輯證明日誌**，不依賴 Mathlib 或 minilib，只需要 Lean 本體（`leanprover/lean4:v4.36.0`）。整份 `LogicDemo.lean` 可一行命令驗證，也能直接貼到 Lean 線上遊樂場執行。
 
-## 1. Lean 到底在證明什麼？
+## 線上開啟
 
-傳統證明是寫給人看的自然語言。Lean 證明是寫給機器檢查的**項（term）**：
+- **瀏覽專案說明**：上傳到 GitHub 後，這個 `README.md` 會自動渲染成專案首頁，任何人免安裝即可閱讀。
+- **線上跑證明**：開啟 [Lean 4 Live](https://live.lean-lang.org/)，把 `LogicDemo.lean` 全文貼上即可執行，不需要安裝 Lean。
+- **完整教學**：見 [`Lean證明教學書.md`](./Lean證明教學書.md)，從零開始逐節解釋每個定理。
 
-| 數學寫法 | Lean 寫法 | 意思 |
+## 功能特色
+
+- **零依賴、免安裝**：不使用 Mathlib / minilib，只需 `lean` 指令即可檢查全部證明。
+- **兩種寫法對照**：同一證明同時示範 tactic 版（`chain_tactic`）與 term 版（`chain_term`）。
+- **公理稽核**：檔尾以 `#print axioms` 自查，明確區分哪些定理需要排中律 `em`、哪些完全不需要。
+- **由淺入深**：從最簡單的 `and_swap`（連公理都不用）一路到反證法、德摩根律、`¬∀ ↔ ∃¬` 與 Russell 悖論。
+- **教學導向**：原始碼逐行中文註解，並附完整教學書與練習題。
+
+## 證明清單
+
+| 定理 | 內容 | 需要 `em`？ |
 |---|---|---|
-| 命題 `p` | `p : Prop` | `Prop` 是命題的型別 |
-| `¬ p` | `p → False` | 假設 `p` 會推出矛盾 |
-| `p → q` | 函數 `p → q` | 蘊含就是函數，modus ponens 就是函數施用 |
-| 證明 `p` | 交出 `h : p` | 證明就是佔有該型別的一個值 |
+| `and_swap` | `P ∧ Q → Q ∧ P` | 否 |
+| `imp_trans` | 蘊含傳遞 `(p → q) → (q → r) → p → r` | 否 |
+| `chain_tactic` / `chain_term` | 鏈式推理的 tactic / term 兩種寫法 | 否 |
+| `by_contra` | 反證法：`(¬p → False) → p` | 是 |
+| `dne` | 雙重否定消去：`¬¬p → p` | 是 |
+| `not_not` | `¬¬p ↔ p`（其中 `p → ¬¬p` 不需公理） | 是（單向） |
+| `contraposition` | 逆否命題：`(p → q) → ¬q → ¬p` | 否 |
+| `demorgan_or` | 德摩根析取版：`¬(p ∨ q) ↔ ¬p ∧ ¬q` | 否 |
+| `demorgan_and` | 德摩根合取版：`¬(p ∧ q) ↔ ¬p ∨ ¬q` | 是 |
+| `not_forall` | `¬(∀ x, p x) ↔ ∃ x, ¬ p x` | 是 |
+| `russell` | 關係版 Russell 悖論：不存在 `s` 使 `∀x, r x s ↔ ¬ r x x` | 否 |
 
-所以「寫證明」就是「寫程式」。看三個例子（都在 `LogicDemo.lean`）：
-
-**最簡單：`and_swap`，連公理都不用。**
-
-```lean
-theorem and_swap {P Q : Prop} (h : P ∧ Q) : Q ∧ P := ⟨h.right, h.left⟩
-```
-
-白話：已知「有上課且有考試」，要證「有考試且有上課」。`h.right` 拿出考試，`h.left` 拿出上課，包成一對就交卷。tactic 版只是換個寫法：`intro h` → `constructor` 拆成兩個子目標 → `exact h.right` / `exact h.left`。
-
-**同一證明兩種寫法：`chain_tactic` vs `chain_term`。**
-
-```lean
-theorem chain_tactic (A B C D : Prop)
-    (hAB : A → B) (hBDC : B → D → C) (hA : A) (hD : D) : C := by
-  have hB : B := hAB hA
-  exact hBDC hB hD
-
-theorem chain_term (A B C D : Prop)
-    (hAB : A → B) (hBDC : B → D → C) (hA : A) (hD : D) : C :=
-  hBDC (hAB hA) hD
-```
-
-兩者完全等價。`by` 只是幫你組裝程式的腳本，最後都變成 `hBDC (hAB hA) hD` 一行函式呼叫。括號不能省：`(hAB hA)` 先組出 `B` 再餵給 `hBDC`。看懂這裡，Curry-Howard 就不是口號了。
-
-**需要公理的：`by_contra`。**
+全檔唯一宣告的公理是排中律：
 
 ```lean
 axiom em (p : Prop) : p ∨ ¬ p
-
-theorem by_contra {p : Prop} (h : ¬ p → False) : p := by
-  cases em p with
-  | inl hp => exact hp
-  | inr hnp => exact absurd hnp h
 ```
 
-要證 `p`，先把 `em p` 攤開：世界只有兩種，`p` 成立直接交卷；`¬ p` 成立就餵給 `h` 得到 `False`，再從矛盾變出 `p`。`cases em ...` 那一行，就是「這裡用了排中律」的現場證據。
+其餘全部以 `theorem` 從既有定義推導而來，沒有 `sorry`。
 
-同理：`dne` 是對 `¬ p` 用一次反證法；`contraposition` 只是 `fun hnq hp => hnq (h hp)` 兩層函數，連 `em` 都不用；`demorgan_and` 合取版要 `cases em (¬ p)` 所以要 `em`，析取版直接拆 `cases` 所以不要；`russell` 只是自己打自己，完全不用 `em`。
-
-## 2. 為何那樣就算「證明完畢」？
-
-三個條件，缺一不可：
-
-**1. kernel 只認型別。** `by` 後面的 `intro`、`cases`、`exact`、`refine` 都只是「產生程式的腳本」。最後 Lean 核心把產生的項拿去型別檢查：型別對不對、分支有沒有漏。`No goals` 的意思就是所有待證目標歸零。所以「Lean 說 OK」不是老師覺得 OK，是型別檢查器算過 OK。
-
-**2. 沒有 `sorry`。** `sorry` 是留給草稿的後門，會引入 `sorryAx` 讓任何命題看似被證。minilib 零容忍，有 `sorry` 就不算完。AI 可以先寫 `sorry` 佔位，但收尾一定要消掉。
-
-**3. 公理透明。** `theorem` 只能從已有的東西推出來，`axiom` 才是憑空假設。本檔全檔只有一個 `axiom em`，其餘全是 `theorem`。檔尾用 `#print axioms` 自查：
+## 檔案結構
 
 ```
-'W13Demo.by_contra' depends on axioms: [W13Demo.em]
-'W13Demo.dne' depends on axioms: [W13Demo.em]
-'W13Demo.demorgan_and' depends on axioms: [W13Demo.em]
-'W13Demo.russell' does not depend on any axioms
-'W13Demo.and_swap' does not depend on any axioms
+W13/
+├── README.md              # 本專案首頁與功能介紹
+├── LogicDemo.lean         # 全部 Lean 證明與公理稽核（自包含）
+├── Lean證明教學書.md       # 完整觀念教學與練習
+└── lean-toolchain         # 固定 Lean 版本 v4.36.0
 ```
 
-背起來就是：**證明完畢 = 無 sorry + 型別對 + 公理清單只有你承認的那幾條。**
+## 本機驗證
 
-哪些要 `em`、哪些不要，是本作業最值得背的一張表：
-
-| 定理 | 需 `em`？ | 理由 |
-|---|---|---|
-| `by_contra`、`¬¬p → p` | 要 | 反證法本身就是排中律的包裝 |
-| `p → ¬¬p`、逆否命題、`and_swap` | 不要 | 純函數組合 |
-| 德摩根析取版 | 不要 | 直接拆 `cases` |
-| 德摩根合取版、`¬∀ ↔ ∃¬` | 要 | 要從「非全真」變出反例，需 `cases em` |
-| `russell` | 不要 | 矛盾來自自我指涉，不來自真值 |
-
-## 3. Russell 那節在講什麼？
-
-樸素集合論說任何性質都定義集合，取 `R = {x | x ∉ x}` 就會炸。Lean 的解法是讓你連寫都寫不出來：集合是某型別上的謂詞 `α → Prop`，沒有「一切東西的型別」。所以定理寫成關係版 `¬ ∃ s, ∀ x, r x s ↔ ¬ r x x`，證明只是取 `x = s` 代入左右互打，完全不用 `em`。重點是「那個 `s` 造不出來」。
-
-## 4. 如何驗證
+需要 Lean 4（`elan` 會依 `lean-toolchain` 自動下載對應版本）：
 
 ```powershell
 lean LogicDemo.lean
-# 無輸出 = 全部通過；有 error = 證明有洞
 ```
 
-第一次跑會觸發工具鏈下載（約數百 MB），超過 120 秒屬正常。免安裝可用 `https://live.lean-lang.org/` 貼上 `chain_term`，看 Infoview 從 `⊢ C` 走到 `No goals`，跟本機驗證是同一件事。
+- 沒有輸出 = 全部證明通過、無錯誤。
+- 有錯誤 = 證明有洞或版本不符。
+- 第一次執行會下載工具鏈（數百 MB），超過 120 秒屬正常。
 
-## 5. 誠實的邊界
+也可以查看公理依賴：
 
-- 只證「若 `em` 成立則定理成立」，不自證公理一致（Gödel）。
-- 若 statement 寫錯，證得再漂亮也只是證了別的東西，仍需人審。
-- Lean 只檢查不給靈感。AI 負責猜草稿，Lean 負責判對錯，人負責承認公理。
+```lean
+#print axioms by_contra
+#print axioms demorgan_and
+#print axioms russell
+```
+
+預期 `by_contra`、`dne`、`demorgan_and` 只依賴 `[W13Demo.em]`，而 `and_swap`、`imp_trans`、`chain_term`、`russell` 不依賴任何公理。
+
+## 上傳 GitHub 後如何讓別人線上開啟
+
+1. 在 GitHub 建立新 repository，把此資料夾的檔案推上去。
+2. 開啟 repository 首頁，GitHub 會自動渲染 `README.md`，任何人可直接線上閱讀。
+3. 想直接線上執行證明，點上方 [Lean 4 Live](https://live.lean-lang.org/) 連結貼上 `LogicDemo.lean` 即可。
+4. 若想把說明書變成獨立網站，可在 repository 的 **Settings → Pages** 啟用 GitHub Pages 並選擇文件來源分支。
 
 ## 參考
 
-- `https://github.com/ccc-lean/lean-minilib`（`Minilib/Logic.lean`，v1.165）
-- `https://ccc-lean.github.io/lean-minilib-books/html/logic/`（ch01–ch08，舊 `/book/html/Logic.html` 已 404）
-- `https://lean-lang.org/install/`、`https://live.lean-lang.org/`
+- [ccc-lean/lean-minilib](https://github.com/ccc-lean/lean-minilib)（`Minilib/Logic.lean` v1.165）
+- [Lean minilib 邏輯教材](https://ccc-lean.github.io/lean-minilib-books/html/logic/)
+- [Lean 安裝](https://lean-lang.org/install/) ・ [Lean 4 Live](https://live.lean-lang.org/)
