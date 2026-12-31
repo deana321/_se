@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>現代軟體工程｜張睿蓁 學期作品集</title>
+  <meta name="description" content="115 學年上學期 現代軟體工程 學期作品總覽：從 MyCurl、校務系統、木音合譜、Docker 微服務、Cloudflare 應用到 Lean 4 證明。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb454'/%3E%3Cstop offset='1' stop-color='%236ee7d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230a0c11'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' fill='url(%23g)' text-anchor='middle'%3ESE%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0a0c11;
+      --text: #f5f1e8;
+      --muted: #aab2c0;
+      --dim: #7d8696;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --panel: rgba(255, 255, 255, 0.045);
+      --panel-2: rgba(255, 255, 255, 0.07);
+      --panel-solid: #121620;
+      --chip-bg: rgba(255, 255, 255, 0.055);
+      --header-bg: rgba(10, 12, 17, 0.76);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      --glow-1: rgba(255, 180, 84, 0.16);
+      --glow-2: rgba(110, 231, 216, 0.12);
+      --glow-3: rgba(244, 114, 182, 0.10);
+      --grid-line: rgba(255, 255, 255, 0.045);
+      --code-bg: rgba(0, 0, 0, 0.28);
+      --dialog-backdrop: rgba(3, 5, 9, 0.68);
+      --on-accent: #0a0c11;
+      --accent: #ffb454;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4efe4;
+      --text: #191711;
+      --muted: #5d574c;
+      --dim: #7b7467;
+      --line: rgba(25, 23, 17, 0.11);
+      --line-strong: rgba(25, 23, 17, 0.20);
+      --panel: rgba(255, 255, 255, 0.62);
+      --panel-2: rgba(255, 255, 255, 0.86);
+      --panel-solid: #fffdf8;
+      --chip-bg: rgba(25, 23, 17, 0.045);
+      --header-bg: rgba(244, 239, 228, 0.84);
+      --shadow: 0 24px 60px rgba(80, 60, 25, 0.14);
+      --glow-1: rgba(255, 170, 60, 0.20);
+      --glow-2: rgba(40, 190, 170, 0.14);
+      --glow-3: rgba(240, 100, 170, 0.10);
+      --grid-line: rgba(25, 23, 17, 0.05);
+      --code-bg: rgba(25, 23, 17, 0.055);
+      --dialog-backdrop: rgba(30, 25, 15, 0.40);
+      --on-accent: #14120d;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 600px at 12% -5%, var(--glow-1), transparent 62%),
+        radial-gradient(820px 620px at 95% 8%, var(--glow-2), transparent 62%),
+        radial-gradient(720px 520px at 48% 100%, var(--glow-3), transparent 65%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent 78%);
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    a { color: inherit; }
+    button, input { font: inherit; }
+
+    svg.icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: -0.13em;
+      flex: none;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 700;
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: var(--header-bg);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      width: min(1200px, calc(100% - 48px));
+      min-height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ffb454, #f472b6 55%, #6ee7d8);
+      color: #0a0c11;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      box-shadow: 0 8px 24px rgba(255, 180, 84, 0.22);
+    }
+
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-copy strong { font-size: 14px; letter-spacing: 0.02em; }
+    .brand-copy span { color: var(--dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; }
+
+    .header-actions { display: flex; align-items: center; gap: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); font-size: 13.5px; text-decoration: none; transition: color 0.2s ease; white-space: nowrap; }
+    .nav-links a:hover { color: var(--text); }
+
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      flex: none;
+    }
+    .theme-toggle:hover { border-color: var(--line-strong); color: var(--text); transform: translateY(-1px); }
+    .theme-toggle .icon-moon { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+    main { display: block; }
+
+    .hero {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 88px 0 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      align-items: center;
+      gap: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .hero h1 {
+      margin: 20px 0 22px;
+      font-size: clamp(2.8rem, 6.1vw, 5.4rem);
+      line-height: 1.04;
+      letter-spacing: -0.055em;
+      font-weight: 900;
+    }
+    .hero h1 span {
+      background: linear-gradient(110deg, #ffb454 5%, #f472b6 48%, #6ee7d8 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead { max-width: 38em; margin: 0; color: var(--muted); font-size: 16.5px; line-height: 1.9; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-meta div { display: flex; flex-direction: column; gap: 3px; }
+    .hero-meta span { color: var(--dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; }
+    .hero-meta strong { font-size: 13px; font-weight: 600; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(120deg, #ffb454, #ffd189); color: #15120b; box-shadow: 0 12px 32px rgba(255, 180, 84, 0.22); }
+    .btn-primary:hover { box-shadow: 0 16px 38px rgba(255, 180, 84, 0.30); }
+    .btn-ghost { border-color: var(--line-strong); background: var(--panel); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    .hero-visual { position: relative; min-width: 0; }
+
+    .terminal {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--panel-solid);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transform: rotate(-1.2deg);
+      transition: transform 0.4s ease;
+    }
+    .terminal:hover { transform: rotate(0deg) translateY(-4px); }
+
+    .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 13px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+    .terminal-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+    .terminal-dot:nth-child(1) { background: #ff5f57; }
+    .terminal-dot:nth-child(2) { background: #febc2e; }
+    .terminal-dot:nth-child(3) { background: #28c840; }
+    .terminal-title { margin-left: 8px; color: var(--dim); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; }
+
+    .terminal-body {
+      margin: 0;
+      padding: 22px 24px 26px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.95;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .t-prompt { color: var(--dim); }
+    .t-cmd { color: #ffb454; }
+    .t-file { color: #6ee7d8; }
+    .t-comment { color: var(--dim); }
+    .t-ok { color: #a3e635; }
+    .t-accent { color: #f472b6; }
+
+    .hero-sticker {
+      position: absolute;
+      top: -18px;
+      right: -12px;
+      z-index: 2;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #6ee7d8, #a3e635);
+      color: #0a0c11;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 14px 34px rgba(110, 231, 216, 0.22);
+      transform: rotate(4deg);
+    }
+
+    .hero-float {
+      position: absolute;
+      left: -26px;
+      bottom: -28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-solid);
+      box-shadow: var(--shadow);
+      animation: floaty 6s ease-in-out infinite;
+    }
+    .float-bars { display: flex; align-items: flex-end; gap: 3px; height: 26px; }
+    .float-bars i { display: block; width: 5px; border-radius: 99px; background: linear-gradient(to top, #f472b6, #ffb454); }
+    .float-bars i:nth-child(1) { height: 11px; }
+    .float-bars i:nth-child(2) { height: 20px; }
+    .float-bars i:nth-child(3) { height: 15px; }
+    .float-bars i:nth-child(4) { height: 26px; }
+    .hero-float strong { display: block; font-size: 12.5px; }
+    .hero-float span { color: var(--dim); font-family: var(--font-mono); font-size: 10.5px; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .stats {
+      width: min(1200px, calc(100% - 48px));
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stat {
+      padding: 22px 22px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      background: linear-gradient(120deg, #ffb454, #f472b6 65%, #6ee7d8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .stat span { display: block; margin-top: 8px; font-size: 13.5px; font-weight: 700; }
+    .stat small { display: block; margin-top: 3px; color: var(--dim); font-size: 11.5px; line-height: 1.5; }
+
+    .section { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 88px 0 0; }
+    .section:last-of-type { padding-bottom: 88px; }
+    .section-head { max-width: 720px; }
+    .section-head h2 { margin: 15px 0 14px; font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.12; letter-spacing: -0.045em; font-weight: 900; }
+    .section-head > p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.85; }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 34px 0 22px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .filter-btn:hover { border-color: var(--line-strong); color: var(--text); }
+    .filter-btn.is-active { border-color: transparent; background: var(--text); color: var(--bg); font-weight: 700; }
+
+    .search-wrap { position: relative; flex: none; }
+    .search-wrap svg { position: absolute; top: 50%; left: 14px; width: 16px; height: 16px; color: var(--dim); transform: translateY(-50%); pointer-events: none; }
+    .search-input {
+      width: min(250px, 72vw);
+      height: 40px;
+      padding: 0 14px 0 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      outline: none;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .search-input::placeholder { color: var(--dim); }
+    .search-input:focus { border-color: var(--accent); background: var(--panel-2); }
+
+    .result-count { margin: 0 0 16px; color: var(--dim); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+      padding: 23px 23px 20px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: cardIn 0.4s both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -110px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent), transparent 68%);
+      opacity: 0.16;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .project-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 23px;
+      right: 23px;
+      height: 2px;
+      border-radius: 0 0 99px 99px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0.75;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 44%, var(--line)); box-shadow: var(--shadow); }
+    .project-card:hover::before { opacity: 0.26; transform: scale(1.06); }
+    .project-card:focus-within { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .week-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .kind-badge { min-width: 0; color: var(--dim); font-size: 11.5px; text-align: right; line-height: 1.45; }
+    .card-folder { margin-top: -6px; color: var(--dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.03em; }
+    .card-title { margin: 0; font-size: 21px; line-height: 1.35; letter-spacing: -0.025em; font-weight: 800; overflow-wrap: anywhere; }
+    .card-summary { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.78; }
+
+    .card-highlights { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .card-highlights li { position: relative; padding-left: 17px; color: var(--text); font-size: 12.8px; line-height: 1.7; opacity: 0.88; }
+    .card-highlights li::before {
+      content: "";
+      position: absolute;
+      top: 0.68em;
+      left: 1px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+
+    .card-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card-tech span {
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--chip-bg);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.45;
+    }
+    .card-tech .more-tech { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 28%, var(--line)); }
+
+    .card-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+    .card-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11.5px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .card-link:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--text); }
+
+    .card-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .card-more:hover { filter: brightness(1.08); transform: translateX(2px); }
+    .card-more svg { width: 13px; height: 13px; }
+
+    .no-results { padding: 46px 24px; border: 1px dashed var(--line-strong); border-radius: 20px; color: var(--muted); text-align: center; font-size: 14px; }
+    .no-results[hidden] { display: none; }
+
+    .archive { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .archive-title { margin: 0 0 14px; color: var(--dim); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .archive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .archive-card { display: flex; align-items: flex-start; gap: 12px; padding: 17px 18px; border: 1px dashed var(--line-strong); border-radius: 17px; background: var(--panel); }
+    .archive-card > svg { width: 18px; height: 18px; margin-top: 2px; color: var(--dim); flex: none; }
+    .archive-card h3 { margin: 0 0 4px; font-size: 13.5px; line-height: 1.4; }
+    .archive-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .archive-card a { color: var(--accent); }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 34px; }
+    .skill-card {
+      position: relative;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .skill-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: var(--panel-2); }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .skill-num { color: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+    .skill-weeks { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .skill-weeks span { padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); font-family: var(--font-mono); font-size: 9.5px; }
+    .skill-card h3 { margin: 0 0 7px; font-size: 17px; letter-spacing: -0.02em; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.78; }
+
+    .site-footer { margin-top: 24px; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, var(--panel)); }
+    .footer-inner { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 40px 0 46px; display: flex; flex-direction: column; gap: 26px; }
+    .footer-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px; }
+    .footer-brand strong { display: block; font-size: 15px; }
+    .footer-brand p { margin: 6px 0 0; max-width: 34em; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .footer-links a:hover { border-color: var(--accent); color: var(--text); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em; }
+
+    dialog.project-dialog {
+      width: min(760px, calc(100vw - 32px));
+      max-width: none;
+      max-height: none;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      background: var(--panel-solid);
+      color: var(--text);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    dialog.project-dialog::backdrop { background: var(--dialog-backdrop); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .dialog-inner { max-height: min(88vh, 920px); padding: 26px 30px 30px; overflow-y: auto; border-top: 3px solid var(--accent); }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .dialog-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .dialog-close {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--muted);
+      cursor: pointer;
+      flex: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .dialog-close:hover { border-color: var(--line-strong); color: var(--text); }
+    .dialog-title { margin: 0 0 5px; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.3; letter-spacing: -0.035em; }
+    .dialog-folder { margin: 0 0 13px; color: var(--dim); font-family: var(--font-mono); font-size: 11px; }
+    .dialog-summary { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.82; }
+    .dialog-section { margin-top: 22px; }
+    .dialog-section h4 { margin: 0 0 9px; color: var(--dim); font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .dialog-section > p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.8; }
+    .dialog-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .dialog-list li { position: relative; padding-left: 18px; color: var(--text); font-size: 13.2px; line-height: 1.75; }
+    .dialog-list li::before { content: ""; position: absolute; top: 0.68em; left: 1px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .run-code { margin: 10px 0 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--code-bg); color: var(--text); font-family: var(--font-mono); font-size: 11.5px; line-height: 1.7; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .dialog-links { display: flex; flex-wrap: wrap; gap: 9px; }
+    .dialog-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 12.5px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .dialog-link:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+    .dialog-link.is-primary { border-color: transparent; background: var(--accent); color: var(--on-accent); font-weight: 800; }
+
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 940px) {
+      .hero { grid-template-columns: 1fr; padding-top: 64px; gap: 46px; }
+      .hero-visual { max-width: 560px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .archive-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner, .hero, .stats, .section, .footer-inner { width: min(100% - 34px, 1200px); }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 12.5px; }
+      .brand-copy span { display: none; }
+      .hero { padding-top: 50px; }
+      .hero h1 { letter-spacing: -0.045em; }
+      .hero-float { left: -8px; bottom: -24px; }
+      .hero-sticker { right: -4px; }
+      .section { padding-top: 66px; }
+      .section:last-of-type { padding-bottom: 66px; }
+      .toolbar { align-items: stretch; }
+      .search-wrap, .search-input { width: 100%; }
+      .project-grid { grid-template-columns: 1fr; }
+      .dialog-inner { padding: 22px 20px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links a:nth-child(3) { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat { padding: 17px 16px; }
+      .hero-meta { gap: 12px 20px; }
+      .hero-float { position: static; margin-top: 16px; width: fit-content; animation: none; }
+      .hero-sticker { top: -14px; right: 4px; font-size: 10px; }
+      .terminal-body { font-size: 11.5px; padding: 18px 16px 20px; }
+      .project-card { padding: 20px 18px 18px; }
+      .project-card::after { left: 18px; right: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#projects">跳到作品列表</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="回到頁首">
+        <span class="brand-mark">SE</span>
+        <span class="brand-copy">
+          <strong>學期作品集</strong>
+          <span>115 · MODERN SOFTWARE ENGINEERING</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav-links" aria-label="主要導覽">
+          <a href="#projects">作品</a>
+          <a href="#skills">學到什麼</a>
+          <a href="#archive">資料夾</a>
+          <a href="../../期中.md" target="_blank" rel="noopener">課程紀錄</a>
+        </nav>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="切換深色／淺色主題" title="切換主題">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">現代軟體工程 · 115 學年上學期</p>
+        <h1>把一學期的作業，<br><span>做成一個作品集。</span></h1>
+        <p class="hero-lead">
+          從用 Python 標準函式庫實作 MyCurl、模擬校務系統、把演奏錄音變成五線譜，到 Docker 五容器微服務、Cloudflare Workers、npm 套件與 Lean 4 形式化證明。這裡整理 homework 裡 11 個完整作品與 3 個資料夾紀錄。
+        </p>
+        <div class="hero-meta">
+          <div><span>學校</span><strong>國立金門大學 · 資訊工程系</strong></div>
+          <div><span>授課教師</span><strong>陳鍾誠</strong></div>
+          <div><span>學生</span><strong>張睿蓁 · 111410561</strong></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">
+            探索 11 個作品
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#skills">
+            看這學期學到什麼
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-title">~/se/homework/semester.log</span>
+          </div>
+          <pre class="terminal-body"><span class="t-prompt">$</span> <span class="t-cmd">ls</span> homework/
+<span class="t-file">HW1</span>  <span class="t-file">HW2</span>  <span class="t-file">HW3</span>  <span class="t-file">W4</span>  <span class="t-file">W6</span>  <span class="t-file">W7</span>
+<span class="t-file">W8</span>   <span class="t-file">W9</span>   <span class="t-file">W10</span>  <span class="t-file">W12</span>  <span class="t-file">W13</span>
+
+<span class="t-prompt">$</span> <span class="t-cmd">cat</span> skills.txt
+HTTP · Web Audio · VexFlow · Docker
+FastAPI · Cloudflare · TypeScript · Lean 4
+
+<span class="t-prompt">$</span> <span class="t-cmd">status</span>
+<span class="t-ok">✓</span> 11 個完整作品已整理
+<span class="t-ok">✓</span> 6 個線上展示可開啟
+<span class="t-ok">✓</span> 22 題 W7 三層測試通過
+
+<span class="t-comment"># 115 上 · 現代軟體工程</span>
+<span class="t-accent">→ 往下開始探索</span></pre>
+        </div>
+        <div class="hero-sticker">11 PROJECTS · 2026</div>
+        <div class="hero-float">
+          <div class="float-bars"><i></i><i></i><i></i><i></i></div>
+          <div>
+            <strong>W6 · Docker 5 容器</strong>
+            <span>Nginx / React / Rust / Python / PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="學期數據">
+      <div class="stat reveal">
+        <strong>11</strong>
+        <span>完整作品</span>
+        <small>橫跨期中與期末共 11 週</small>
+      </div>
+      <div class="stat reveal">
+        <strong>6</strong>
+        <span>線上展示</span>
+        <small>GitHub Pages／Cloudflare Workers</small>
+      </div>
+      <div class="stat reveal">
+        <strong>22</strong>
+        <span>三層測試通過</span>
+        <small>W7 單元 10 + 系統 8 + E2E 4</small>
+      </div>
+      <div class="stat reveal">
+        <strong>13</strong>
+        <span>作業資料夾</span>
+        <small>含 2 個空資料夾；W11 收錄本總覽頁</small>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <p class="eyebrow">Semester Archive</p>
+        <h2>這學期的 11 個作品</h2>
+        <p>依週次從期中排到期末。每張卡片都能打開詳細介紹，裡面有專案背景、我實際做了什麼、技術棧、驗證方式與檔案連結。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="篩選作品">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">全部 11</button>
+          <button class="filter-btn" type="button" data-filter="midterm" aria-pressed="false">期中 W1–W9</button>
+          <button class="filter-btn" type="button" data-filter="final" aria-pressed="false">期末 W10–W13</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">前端／Web</button>
+          <button class="filter-btn" type="button" data-filter="backend" aria-pressed="false">後端／雲端</button>
+          <button class="filter-btn" type="button" data-filter="testing" aria-pressed="false">測試</button>
+          <button class="filter-btn" type="button" data-filter="doc" aria-pressed="false">文件／理論</button>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="搜尋作品、技術或週次…" aria-label="搜尋作品">
+        </div>
+      </div>
+
+      <p class="result-count" id="resultCount">顯示 11 / 11 個作品</p>
+      <div class="project-grid" id="projectGrid"></div>
+      <div class="no-results" id="noResults" hidden>找不到符合條件的作品，換個關鍵字或篩選條件試試看。</div>
+
+      <div class="archive" id="archive">
+        <p class="archive-title">Homework 資料夾狀態 · 所有內容</p>
+        <div class="archive-grid">
+          <div class="archive-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <div>
+              <h3>W11 · 整理期末的作品</h3>
+              <p>目前收錄這份學期作品總覽頁；期末作品整理成果已併入 W10（git 紀錄：merge W11 into W10 and prepare npm package）。</p>
+            </div>
+          </div>
+          <div class="archive-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <div>
+              <h3>HW期中 · 期中作業資料夾</h3>
+              <p>目前為空資料夾；期中繳交紀錄與各週連結整理在根目錄 <a href="../../期中.md" target="_blank" rel="noopener">期中.md</a>。</p>
+            </div>
+          </div>
+          <div class="archive-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <div>
+              <h3>HW期末 · 期末作業資料夾</h3>
+              <p>目前為空資料夾；期末繳交紀錄整理在根目錄 <a href="../../期末.md" target="_blank" rel="noopener">期末.md</a>。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-head reveal">
+        <p class="eyebrow">What I Learned</p>
+        <h2>這學期學到的事</h2>
+        <p>不是只有把功能做出來，而是從需求、實作、測試到部署，慢慢把每個環節串起來。</p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card reveal" style="--accent:#ffb454">
+          <div class="skill-top"><span class="skill-num">01</span><div class="skill-weeks"><span>HW1</span></div></div>
+          <h3>API 與網路工具</h3>
+          <p>用 Python 標準函式庫實作 MyCurl，處理 HTTP 方法、標頭、逾時與二進位回應，再串接繁中食譜、世界料理與農業部批發行情。</p>
+        </article>
+        <article class="skill-card reveal" style="--accent:#60a5fa">
+          <div class="skill-top"><span class="skill-num">02</span><div class="skill-weeks"><span>HW2</span></div></div>
+          <h3>前端模擬與狀態管理</h3>
+          <p>以三種角色共用同一份展示資料，實作校務流程、表單驗證、跨分頁同步、列印版面與 localStorage 儲存。</p>
+        </article>
+        <article class="skill-card reveal" style="--accent:#34d399">
+          <div class="skill-top"><span class="skill-num">03</span><div class="skill-weeks"><span>HW3</span><span>W8</span></div></div>
+          <h3>音樂科技與 Web Audio</h3>
+          <p>從音訊解碼、YIN 音高偵測、TensorFlow.js Basic Pitch 多音辨識，到 VexFlow 樂譜排版、移調、節奏評分與節拍器。</p>
+        </article>
+        <article class="skill-card reveal" style="--accent:#c084fc">
+          <div class="skill-top"><span class="skill-num">04</span><div class="skill-weeks"><span>W4</span></div></div>
+          <h3>Git 分支與協作</h3>
+          <p>實際走過 clone、切分支、修改、推送、合併、解決衝突、Fork、設定 upstream 與發 Pull Request 的完整流程。</p>
+        </article>
+        <article class="skill-card reveal" style="--accent:#fb7185">
+          <div class="skill-top"><span class="skill-num">05</span><div class="skill-weeks"><span>W6</span></div></div>
+          <h3>容器化微服務</h3>
+          <p>用 Docker Compose 編排 Nginx、React、Rust Axum、FastAPI 與 PostgreSQL 五個服務，並處理反向代理、健康檢查與資料持久化。</p>
+        </article>
+        <article class="skill-card reveal" style="--accent:#22d3ee">
+          <div class="skill-top"><span class="skill-num">06</span><div class="skill-weeks"><span>HW3</span><span>W6</span><span>W7</span><span>W8</span></div></div>
+          <h3>三層測試與品質</h3>
+          <p>用單元測試守住邏輯、系統測試確認 API 與資料庫、E2E 測試模擬真人操作；W7 三層共 22 題全部通過。</p>
+        </article>
+        <article class="skill-card reveal" style="--accent:#f472b6">
+          <div class="skill-top"><span class="skill-num">07</span><div class="skill-weeks"><span>W9</span></div></div>
+          <h3>雲端應用與安全</h3>
+          <p>以 Cloudflare Workers、D1 與 R2 部署完整網站，並實作 PBKDF2 密碼雜湊、HttpOnly Session、CSRF Token 與登入頻率限制。</p>
+        </article>
+        <article class="skill-card reveal" style="--accent:#8b9cff">
+          <div class="skill-top"><span class="skill-num">08</span><div class="skill-weeks"><span>W10</span><span>W12</span></div></div>
+          <h3>套件、出版與靜態網站</h3>
+          <p>把月曆小工具做成 TypeScript 套件與展示頁，也把 12 章 Markdown 書稿做成有搜尋、書籤與檢核清單的閱讀網站。</p>
+        </article>
+        <article class="skill-card reveal" style="--accent:#38bdf8">
+          <div class="skill-top"><span class="skill-num">09</span><div class="skill-weeks"><span>W13</span></div></div>
+          <h3>形式化邏輯證明</h3>
+          <p>用 Lean 4 實際檢查命題證明，練習 tactic / term 兩種寫法，並用 #print axioms 確認每條定理依賴的公理。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>現代軟體工程 · 學期作品集</strong>
+          <p>整理自 homework/ 資料夾的 11 個完整作品與 3 個資料夾狀態紀錄。所有專案都保留原始 README，可從各作品卡片進入。</p>
+        </div>
+        <div class="footer-links">
+          <a href="../../期中.md" target="_blank" rel="noopener">期中紀錄</a>
+          <a href="../../期末.md" target="_blank" rel="noopener">期末紀錄</a>
+          <a href="../../README.md" target="_blank" rel="noopener">課程 README</a>
+          <a href="#top">回到頁首</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>張睿蓁 · 111410561</span>
+        <span>115 學年上學期 · 國立金門大學資訊工程系</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle"></dialog>
+
+  <script>
+    document.documentElement.classList.add("js");
+
+    const projects = [
+      {
+        id: "hw1",
+        week: "W1",
+        folder: "HW1",
+        kind: "個人作業 · 網路工具 / PWA",
+        accent: "#ffb454",
+        tags: ["midterm", "backend", "web"],
+        title: "FoodCurl｜今天吃什麼？",
+        summary: "以 Python 標準函式庫自製 MyCurl 打造的繁中美食與生活手帳 PWA，從食譜、世界料理到農產行情都能查。",
+        highlights: [
+          "用 Python 標準庫實作 MyCurl，不依賴 requests 或 curl",
+          "整理繁中食譜、世界料理與農業部農產批發行情",
+          "加入生活手帳，做成可安裝的 PWA 介面"
+        ],
+        tech: ["Python 標準庫", "MyCurl", "PWA", "食譜資料", "農產行情", "HTML/CSS/JS"],
+        links: [
+          { label: "線上展示", href: "https://deana321.github.io/_se/", primary: true },
+          { label: "本機入口", href: "../HW1/index.html" },
+          { label: "README", href: "../HW1/README.md" }
+        ],
+        background: "W1 先練習 HTTP 與命令列工具，把 MyCurl 做出來；接著延伸到 FoodCurl，嘗試把外食、料理靈感與生活紀錄放進同一個小工具。",
+        did: [
+          "用 Python 標準函式庫實作 MyCurl，處理請求方法、標頭、逾時與回應資料。",
+          "串接繁中食譜、世界料理與農業部農產批發行情資料，做成可查詢的飲食介面。",
+          "加入生活手帳與 PWA 設計，讓網頁在手機上也能像 App 一樣使用。"
+        ],
+        verify: "以 python -B app.py --open 啟動，實際操作食譜搜尋、世界料理切換、農產行情查詢與生活手帳流程。",
+        run: "python -B app.py --open"
+      },
+      {
+        id: "hw2",
+        week: "W2",
+        folder: "HW2",
+        kind: "個人作業 · 前端系統展示",
+        accent: "#60a5fa",
+        tags: ["midterm", "web"],
+        title: "金門大學校務資訊系統課程展示版",
+        summary: "以純 HTML/CSS/JS 重做校務系統概念版，讓學生、教師與教務三種角色在同一份展示資料上操作。",
+        highlights: [
+          "學生、教師、教務三種角色入口",
+          "課程、表單與展示資料流程",
+          "localStorage 保存狀態與列印樣式"
+        ],
+        tech: ["HTML", "CSS", "JavaScript", "localStorage", "響應式版面", "列印版面"],
+        links: [
+          { label: "線上展示", href: "https://deana321.github.io/_se/homework/HW2/", primary: true },
+          { label: "本機入口", href: "../HW2/index.html" },
+          { label: "README", href: "../HW2/README.md" }
+        ],
+        background: "W2 的主題是校務系統。目標不是接上真實資料庫，而是理解校務系統包含哪些角色、每個角色會看到什麼，以及前端如何把流程呈現清楚。",
+        did: [
+          "建立學生、教師與教務三個角色入口，各自呈現對應的首頁與課程／公告資料。",
+          "設計共用展示資料與表單操作流程，加入基本驗證與狀態提示。",
+          "使用 localStorage 保存操作狀態，並補齊響應式版面與列印樣式。"
+        ],
+        verify: "直接用瀏覽器開啟 HW2/index.html，或以 python -m http.server 啟動後逐一點選三角色流程，重新整理頁面確認資料保存。",
+        run: "直接開啟 HW2/index.html\n或：python -m http.server 8000"
+      },
+      {
+        id: "hw3",
+        week: "W3",
+        folder: "HW3",
+        kind: "個人作業 · 音樂科技 / Vite 應用",
+        accent: "#34d399",
+        tags: ["midterm", "web", "testing"],
+        title: "木音合譜",
+        summary: "把自己的演奏錄音轉成五線譜，並提供移調、播放、專案保存的音樂工具應用。",
+        highlights: [
+          "YIN 音高偵測 + TensorFlow.js Basic Pitch 多音辨識",
+          "VexFlow 五線譜排版、移調與播放",
+          "IndexedDB 專案保存、10 項離線測試與 Playwright"
+        ],
+        tech: ["Vite", "TensorFlow.js", "Basic Pitch", "YIN", "VexFlow", "Web Audio", "IndexedDB", "Vitest", "Playwright"],
+        links: [
+          { label: "本機入口", href: "../HW3/index.html", primary: true },
+          { label: "README", href: "../HW3/README.md" }
+        ],
+        background: "W3 的有價值專案挑戰把聲音變成樂譜。從單音音高偵測到多音辨識，最後把結果排成可閱讀、可移調的五線譜。",
+        did: [
+          "以 Web Audio 解碼演奏錄音，結合 YIN 音高偵測與 TensorFlow.js Basic Pitch 進行音符辨識。",
+          "用 VexFlow 將辨識結果排成五線譜，支援移調、播放與專案保存。",
+          "以 IndexedDB 保存專案，加入離線測試與 Playwright 端到端測試。"
+        ],
+        verify: "以 npm ci 安裝相依後啟動 dev server；10 項離線測試與 Playwright 測試依 README 指令執行，並實際錄音轉譜檢查結果。",
+        run: "npm ci\nnpm run dev"
+      },
+      {
+        id: "w4",
+        week: "W4",
+        folder: "W4",
+        kind: "個人作業 · Git 流程演練",
+        accent: "#c084fc",
+        tags: ["midterm", "doc"],
+        title: "Git 分支、合併、Fork、Pull Request 文件紀錄",
+        summary: "把課堂走過的分支、衝突、Fork、upstream 與 Pull Request 流程完整記錄成文件。",
+        highlights: [
+          "clone、branch、commit、push 基本流程",
+          "合併衝突與 upstream 設定",
+          "Fork 後發 Pull Request 的協作流程"
+        ],
+        tech: ["Git", "GitHub", "Markdown", "Branch", "Merge", "Pull Request"],
+        links: [
+          { label: "README", href: "../W4/README.md", primary: true }
+        ],
+        background: "W4 聚焦在 Git 協作流程：從在自己的分支修改，到合併別人的變更，再到 Fork 專案並發 Pull Request。",
+        did: [
+          "實際練習 clone、切換分支、修改檔案、提交與推送。",
+          "處理分支合併時的衝突，並整理成可重現的指令紀錄。",
+          "練習 Fork、設定 upstream remote，並發送 Pull Request。"
+        ],
+        verify: "每一步指令與操作結果都整理在 W4/README.md，可直接對照 GitHub 上的分支與 PR 紀錄。"
+      },
+      {
+        id: "w6",
+        week: "W6",
+        folder: "W6",
+        kind: "個人作業 · Docker Compose 微服務",
+        accent: "#fb7185",
+        tags: ["midterm", "web", "backend", "testing"],
+        title: "FORME 一人穿搭管理系統",
+        summary: "用五個容器組成的穿搭管理系統：Nginx、React、Rust Axum、Python FastAPI 與 PostgreSQL 各自負責一層。",
+        highlights: [
+          "Docker Compose 編排五個服務",
+          "Nginx 反向代理、React 18 前端",
+          "Rust Axum API、FastAPI 推薦、PostgreSQL 資料庫"
+        ],
+        tech: ["Docker Compose", "Nginx", "React 18", "TypeScript", "Rust", "Axum", "Python", "FastAPI", "PostgreSQL", "pytest", "Playwright"],
+        links: [
+          { label: "線上展示", href: "https://deana321.github.io/_se/homework/W6/", primary: true },
+          { label: "README", href: "../W6/README.md" }
+        ],
+        background: "W6 的 Docker 作業把一個穿搭管理系統拆成多個服務，練習用容器把前端、後端、資料庫與反向代理組起來。",
+        did: [
+          "以 Docker Compose 編排 Nginx、React、Rust Axum、Python FastAPI 與 PostgreSQL 五個容器。",
+          "讓 Nginx 作為入口並反向代理前端與各 API，串起完整的穿搭管理流程。",
+          "補上 pytest 與 Playwright 測試，檢查 API、推薦流程與使用者操作。"
+        ],
+        verify: "以 docker compose up --build 啟動五個容器，確認 Nginx 入口、前端、Rust API、FastAPI 與 PostgreSQL 都正常；測試依 README 指令執行。",
+        run: "docker compose up --build"
+      },
+      {
+        id: "w7",
+        week: "W7",
+        folder: "W7",
+        kind: "個人作業 · 後端 API / 三層測試",
+        accent: "#22d3ee",
+        tags: ["midterm", "backend", "testing"],
+        title: "揪好伴｜聚會分帳與行程投票",
+        summary: "解決朋友聚會分帳與行程喬不攏的 FastAPI + SQLite 小系統，重點是完整三層測試。",
+        highlights: [
+          "聚會分帳計算與行程投票流程",
+          "FastAPI + SQLite 資料模型與 API",
+          "22 題測試全過：單元 10 + 系統 8 + E2E 4"
+        ],
+        tech: ["FastAPI", "SQLite", "Python", "pytest", "Playwright", "REST API"],
+        links: [
+          { label: "README", href: "../W7/README.md", primary: true },
+          { label: "W7 說明", href: "../W7/W7說明.md" }
+        ],
+        background: "W7 的網站測試作業以揪團聚會為情境：大家先投票決定行程，聚會後再把支出分清楚。除了功能，也要用三層測試證明系統可靠。",
+        did: [
+          "設計聚會成員、支出分帳與行程候選投票的資料結構與 API。",
+          "以 FastAPI 提供 REST API、SQLite 保存資料，完成前後端互動流程。",
+          "撰寫單元、系統與 E2E 測試，總共 22 題全部通過，並整理 W7 說明文件。"
+        ],
+        verify: "三層測試共 22 題全部通過：單元測試 10 題、系統測試 8 題、E2E 測試 4 題；題目與結果整理在 W7說明.md。",
+        run: "pip install -r requirements.txt\n# 啟動與測試方式見 W7/README.md"
+      },
+      {
+        id: "w8",
+        week: "W8",
+        folder: "W8",
+        kind: "個人作業 · React 節奏練習",
+        accent: "#a78bfa",
+        tags: ["midterm", "web", "testing"],
+        title: "木音拍點 BeatBloom｜森林節奏練習室",
+        summary: "把節奏練習包裝成森林主題的互動網頁，搭配五線譜、節拍器、統計圖表與離線資料。",
+        highlights: [
+          "React + TypeScript + Vite + Tailwind 介面",
+          "VexFlow 樂譜、Web Audio 節拍器與節奏練習",
+          "IndexedDB、Recharts 統計、Vitest、Playwright"
+        ],
+        tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "VexFlow", "Web Audio", "IndexedDB", "Recharts", "Vitest", "Playwright"],
+        links: [
+          { label: "線上展示", href: "https://deana321.github.io/_se/homework/W8/", primary: true },
+          { label: "README", href: "../W8/README.md" }
+        ],
+        background: "W8 延續音樂科技主題，但改成節奏練習：用視覺與聲音幫使用者對拍，並記錄練習成果。",
+        did: [
+          "以 React、TypeScript 與 Tailwind 建立森林主題的節奏練習介面。",
+          "整合 VexFlow 與 Web Audio，顯示五線譜節奏、播放節拍並提供練習回饋。",
+          "使用 IndexedDB 保存紀錄、Recharts 顯示統計，並以 Vitest 與 Playwright 測試。"
+        ],
+        verify: "使用 npm ci 安裝後啟動 dev server；以 Vitest 與 Playwright 測試流程，實際練習節奏並重新整理頁面確認 IndexedDB 保留紀錄。",
+        run: "npm ci\nnpm run dev"
+      },
+      {
+        id: "w9",
+        week: "W9",
+        folder: "W9",
+        kind: "個人作業 · Cloudflare 全端應用",
+        accent: "#f472b6",
+        tags: ["midterm", "backend", "web", "testing"],
+        title: "Life Atelier｜個人生活設計室",
+        summary: "部署在 Cloudflare Workers 的完整生活規劃網站，使用 D1 資料庫與 R2 儲存，加入帳號認證與安全機制。",
+        highlights: [
+          "React 19 + TypeScript + Vite 6 + Tailwind",
+          "Cloudflare Workers + D1 + R2 全端部署",
+          "PBKDF2、HttpOnly Session、CSRF、登入頻率限制"
+        ],
+        tech: ["React 19", "TypeScript", "Vite 6", "Tailwind CSS", "Cloudflare Workers", "D1", "R2", "PBKDF2", "HttpOnly Session", "CSRF"],
+        links: [
+          { label: "線上網站", href: "https://life-atelier.sphenoid-machine.workers.dev", primary: true },
+          { label: "README", href: "../W9/README.md" }
+        ],
+        background: "W9 的 Cloudflare 網站專案把生活規劃做成真正的全端應用，也第一次把密碼、Session 與 CSRF 這些安全機制實作進自己的網站。",
+        did: [
+          "以 React 19、TypeScript、Vite 6 與 Tailwind 建立 Life Atelier 前端。",
+          "使用 Cloudflare Workers 搭配 D1 與 R2，完成資料儲存與檔案管理。",
+          "實作 PBKDF2 密碼雜湊、HttpOnly Session Cookie、CSRF Token 與登入頻率限制。"
+        ],
+        verify: "線上部署可直接操作；本機開發與 Cloudflare 部署指令見 W9/README.md，並實際驗證註冊、登入、登出與各項安全機制。",
+        run: "npm install\n# 本機開發與 Cloudflare 部署指令見 W9/README.md"
+      },
+      {
+        id: "w10",
+        week: "W10",
+        folder: "W10",
+        kind: "個人作業 · npm 套件 / 期末整合",
+        accent: "#fbbf24",
+        tags: ["final", "web", "testing", "doc"],
+        title: "日子手帳 diary-month-grid × Life Atelier",
+        summary: "把 Life Atelier 的月曆手帳抽成 TypeScript 套件「diary-month-grid」，附五種主題、匯出 PNG 與整合展示頁。",
+        highlights: [
+          "TypeScript + Vite 建置的 npm 套件",
+          "五種主題、localStorage、PNG 匯出",
+          "期末整合展示與手帳整合規劃文件"
+        ],
+        tech: ["TypeScript", "Vite", "npm", "localStorage", "PNG 匯出", "Life Atelier", "HTML/CSS/JS"],
+        links: [
+          { label: "展示頁", href: "../W10/demo-dist/index.html", primary: true },
+          { label: "README", href: "../W10/README.md" },
+          { label: "整合規劃", href: "../W10/給W10/手帳整合規劃.md" },
+          { label: "package.json", href: "../W10/package.json" }
+        ],
+        background: "W10 要把作品整理成可公開使用的套件。我把 Life Atelier 裡的月曆手帳獨立出來，做成 diary-month-grid，也一併整理期末整合的方向。",
+        did: [
+          "將月曆手帳整理成 TypeScript 套件 diary-month-grid，並以 Vite 建置。",
+          "加入五種主題、localStorage 與 PNG 匯出，完成可直接開啟的展示頁。",
+          "撰寫手帳整合規劃，記錄與 Life Atelier 的整合方式；W11 的期末整理成果也併入此專案。"
+        ],
+        verify: "展示頁可直接開啟 W10/demo-dist/index.html；套件建置與測試指令見 README，W10/tests 內有測試檔案。",
+        run: "python -m http.server 8000 --directory W10/demo-dist\n# 開啟 http://localhost:8000"
+      },
+      {
+        id: "w12",
+        week: "W12",
+        folder: "W12",
+        kind: "個人作業 · 靜態閱讀網站",
+        accent: "#38bdf8",
+        tags: ["final", "web", "doc"],
+        title: "大二生活規劃書線上閱讀網站",
+        summary: "把大二生活規劃書做成分章、可搜尋、可畫重點的線上閱讀網站。",
+        highlights: [
+          "Markdown 書稿以 marked 渲染成網頁",
+          "hash routing 分章、Ctrl+K 快速搜尋",
+          "檢核清單、書籤與深淺色主題"
+        ],
+        tech: ["HTML/CSS/JS", "marked", "Hash Routing", "localStorage", "靜態網站"],
+        links: [
+          { label: "線上閱讀", href: "https://deana321.github.io/_se/homework/W12/", primary: true },
+          { label: "本機入口", href: "../W12/index.html" },
+          { label: "README", href: "../W12/README.md" }
+        ],
+        background: "W12 從 LLM API 走到 Agent，作業則是把大二生活規劃書變成一個真正好讀的線上閱讀網站。",
+        did: [
+          "用 marked 將 Markdown 書稿渲染成 HTML，搭配 hash routing 做出分章閱讀。",
+          "加入 Ctrl+K 搜尋、檢核清單、書籤與深淺色主題，狀態存在 localStorage。",
+          "設計成可部署到 GitHub Pages 的靜態網站，不需要後端伺服器。"
+        ],
+        verify: "以 python -m http.server 8000 啟動後，逐章切換並測試 Ctrl+K 搜尋、書籤、檢核清單與深淺色切換，重新整理確認狀態保存。",
+        run: "cd W12\npython -m http.server 8000\n# 開啟 http://localhost:8000"
+      },
+      {
+        id: "w13",
+        week: "W13",
+        folder: "W13",
+        kind: "個人作業 · 形式化方法",
+        accent: "#6ee7d8",
+        tags: ["final", "doc", "testing"],
+        title: "Lean 4 邏輯證明 Demo",
+        summary: "用 Lean 4 在零外部相依、不使用 Mathlib 的情況下，示範命題邏輯證明的 tactic 與 term 寫法。",
+        highlights: [
+          "Lean 4 專案與 lean-toolchain 設定",
+          "定理、證明與 #print axioms 檢查",
+          "Lean 證明教學書與 README 說明"
+        ],
+        tech: ["Lean 4", "Propositional Logic", "Tactic", "Term", "形式化證明", "Markdown"],
+        links: [
+          { label: "README", href: "../W13/README.md", primary: true },
+          { label: "LogicDemo.lean", href: "../W13/LogicDemo.lean" },
+          { label: "Lean 證明教學書", href: "../W13/Lean證明教學書.md" }
+        ],
+        background: "W13 用 AI 和 minilib 學習 Lean。目標是把課堂上的邏輯規則真的交給 Lean 檢查，而不是只寫在紙上。",
+        did: [
+          "建立 Lean 4 專案，在不依賴 Mathlib 的前提下定義要證明的命題邏輯定理。",
+          "實際以 tactic 與 term 兩種方式撰寫證明，並用 #print axioms 確認每條定理依賴的公理。",
+          "整理 Lean 證明教學書與 README，記錄證明步驟與學習筆記。"
+        ],
+        verify: "在 W13 資料夾執行 lean LogicDemo.lean，確認所有定理通過 Lean 4 檢查，並檢視 #print axioms 的輸出。",
+        run: "cd W13\nlean LogicDemo.lean"
+      }
+    ];
+
+    const ICONS = {
+      external: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>',
+      arrow: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+      close: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+    };
+
+    const grid = document.getElementById("projectGrid");
+    const resultCount = document.getElementById("resultCount");
+    const noResults = document.getElementById("noResults");
+    const filters = document.getElementById("filters");
+    const searchInput = document.getElementById("searchInput");
+    const dialog = document.getElementById("projectDialog");
+    const themeToggle = document.getElementById("themeToggle");
+
+    let activeFilter = "all";
+    let query = "";
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, function (char) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+      });
+    }
+
+    function cardHTML(project, index) {
+      const highlights = project.highlights.map(function (item) {
+        return "<li>" + escapeHTML(item) + "</li>";
+      }).join("");
+      const tech = project.tech.slice(0, 5).map(function (item) {
+        return "<span>" + escapeHTML(item) + "</span>";
+      }).join("");
+      const moreTech = project.tech.length > 5
+        ? '<span class="more-tech">+' + (project.tech.length - 5) + "</span>"
+        : "";
+      const links = project.links.slice(0, 2).map(function (link) {
+        return '<a class="card-link" href="' + escapeHTML(link.href) + '" target="_blank" rel="noopener">' + escapeHTML(link.label) + ICONS.external + "</a>";
+      }).join("");
+
+      return [
+        '<article class="project-card" style="--accent:' + project.accent + "; animation-delay:" + (index * 45) + 'ms"',
+        ' data-id="' + project.id + '" tabindex="0" role="button" aria-label="查看 ' + escapeHTML(project.title) + ' 的詳細介紹">',
+        '<div class="card-top"><span class="week-badge">' + escapeHTML(project.week) + '</span><span class="kind-badge">' + escapeHTML(project.kind) + "</span></div>",
+        '<p class="card-folder">homework/' + escapeHTML(project.folder) + "</p>",
+        '<h3 class="card-title">' + escapeHTML(project.title) + "</h3>",
+        '<p class="card-summary">' + escapeHTML(project.summary) + "</p>",
+        '<ul class="card-highlights">' + highlights + "</ul>",
+        '<div class="card-tech">' + tech + moreTech + "</div>",
+        '<div class="card-footer">',
+        '<div class="card-links">' + links + "</div>",
+        '<button class="card-more" type="button" data-open="' + project.id + '">詳細介紹' + ICONS.arrow + "</button>",
+        "</div></article>"
+      ].join("");
+    }
+
+    function renderProjects(list) {
+      grid.innerHTML = list.map(cardHTML).join("");
+      resultCount.textContent = "顯示 " + list.length + " / " + projects.length + " 個作品";
+      noResults.hidden = list.length > 0;
+    }
+
+    function applyFilters() {
+      const normalizedQuery = query.trim().toLowerCase();
+      const list = projects.filter(function (project) {
+        const matchesFilter = activeFilter === "all" || project.tags.indexOf(activeFilter) !== -1;
+        const haystack = [
+          project.week,
+          project.folder,
+          project.title,
+          project.kind,
+          project.summary,
+          project.highlights.join(" "),
+          project.tech.join(" "),
+          project.did.join(" "),
+          project.background
+        ].join(" ").toLowerCase();
+        return matchesFilter && (!normalizedQuery || haystack.indexOf(normalizedQuery) !== -1);
+      });
+      renderProjects(list);
+    }
+
+    function openDialog(id) {
+      const project = projects.find(function (item) { return item.id === id; });
+      if (!project) return;
+
+      const links = project.links.map(function (link, index) {
+        return '<a class="dialog-link' + (index === 0 ? " is-primary" : "") + '" href="' + escapeHTML(link.href) + '" target="_blank" rel="noopener">' + escapeHTML(link.label) + ICONS.external + "</a>";
+      }).join("");
+      const did = project.did.map(function (item) {
+        return "<li>" + escapeHTML(item) + "</li>";
+      }).join("");
+      const tech = project.tech.map(function (item) {
+        return "<span>" + escapeHTML(item) + "</span>";
+      }).join("");
+      const runBlock = project.run
+        ? '<div class="dialog-section"><h4>執行方式</h4><pre class="run-code">' + escapeHTML(project.run) + "</pre></div>"
+        : "";
+
+      dialog.innerHTML = [
+        '<div class="dialog-inner" style="--accent:' + project.accent + '">',
+        '<div class="dialog-head">',
+        '<div class="dialog-badges"><span class="week-badge">' + escapeHTML(project.week) + '</span><span class="kind-badge">' + escapeHTML(project.kind) + "</span></div>",
+        '<button class="dialog-close" type="button" data-close aria-label="關閉介紹">' + ICONS.close + "</button>",
+        "</div>",
+        '<h3 class="dialog-title" id="dialogTitle">' + escapeHTML(project.title) + "</h3>",
+        '<p class="dialog-folder">homework/' + escapeHTML(project.folder) + "</p>",
+        '<p class="dialog-summary">' + escapeHTML(project.summary) + "</p>",
+        '<div class="dialog-section"><h4>專案背景</h4><p>' + escapeHTML(project.background) + "</p></div>",
+        '<div class="dialog-section"><h4>我做了什麼</h4><ul class="dialog-list">' + did + "</ul></div>",
+        '<div class="dialog-section"><h4>驗證與測試</h4><p>' + escapeHTML(project.verify) + "</p></div>",
+        runBlock,
+        '<div class="dialog-section"><h4>技術與工具</h4><div class="card-tech">' + tech + "</div></div>",
+        '<div class="dialog-section"><h4>檔案與展示</h4><div class="dialog-links">' + links + "</div></div>",
+        "</div>"
+      ].join("");
+
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDialog() {
+      if (dialog.open) dialog.close();
+    }
+
+    filters.addEventListener("click", function (event) {
+      const button = event.target.closest(".filter-btn");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      filters.querySelectorAll(".filter-btn").forEach(function (item) {
+        const isActive = item === button;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      applyFilters();
+    });
+
+    searchInput.addEventListener("input", function () {
+      query = searchInput.value;
+      applyFilters();
+    });
+
+    grid.addEventListener("click", function (event) {
+      if (event.target.closest("a")) return;
+      const openButton = event.target.closest("[data-open]");
+      if (openButton) {
+        openDialog(openButton.dataset.open);
+        return;
+      }
+      const card = event.target.closest(".project-card");
+      if (card) openDialog(card.dataset.id);
+    });
+
+    grid.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      if (event.target.closest("a") || event.target.closest("button")) return;
+      const card = event.target.closest(".project-card");
+      if (card && event.target === card) {
+        event.preventDefault();
+        openDialog(card.dataset.id);
+      }
+    });
+
+    dialog.addEventListener("click", function (event) {
+      if (event.target.closest("[data-close]") || event.target === dialog) closeDialog();
+    });
+
+    dialog.addEventListener("close", function () {
+      document.body.style.overflow = "";
+    });
+
+    const root = document.documentElement;
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem("se-theme");
+    } catch (error) {
+      storedTheme = null;
+    }
+    const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    root.dataset.theme = storedTheme || (prefersLight ? "light" : "dark");
+
+    themeToggle.addEventListener("click", function () {
+      const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
+      root.dataset.theme = nextTheme;
+      try {
+        localStorage.setItem("se-theme", nextTheme);
+      } catch (error) {}
+    });
+
+    applyFilters();
+
+    const revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealElements.forEach(function (element) { observer.observe(element); });
+    } else {
+      revealElements.forEach(function (element) { element.classList.add("in"); });
+    }
+  </script>
+</body>
+</html>
