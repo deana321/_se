@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 640" width="1080" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">日子手帳 × Life Atelier｜手機操作概念圖</title>
+  <desc id="desc">從兩天的照片中選出草莓蛋糕和橘貓，排成一頁拍立得手帳，再從十一月二十一日的日曆翻回《週末散步》第一頁。</desc>
+  <defs>
+    <linearGradient id="bar">
+      <stop stop-color="#ffc6e2"/><stop offset="1" stop-color="#cdc6ff"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#f4efff"/><circle cx="4" cy="4" r="1.2" fill="#ded3f9"/>
+    </pattern>
+    <pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#fffaed"/><path d="M18 0H0V18" stroke="#f1dfce" fill="none"/>
+    </pattern>
+    <pattern id="tape" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#ffd1e5"/><path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#ff98bf"/>
+    </pattern>
+    <path id="heart" fill="#e74589" d="M0 4h4V0h6v4h4V0h6v4h4v8h-4v4h-4v4h-4v4h-2v-4H8v-4H4v-4H0z"/>
+    <path id="star" d="M0-23Q3-3 19 0Q3 3 0 23Q-3 3-19 0Q-3-3 0-23" fill="#ffdc73" stroke="#654874" stroke-width="2"/>
+    <g id="check">
+      <circle r="12" fill="#ca286c" stroke="white" stroke-width="2"/>
+      <path d="M-5 0l3 4 7-8" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- Small, reusable illustrations stand in for personal photographs. -->
+    <g id="cake">
+      <rect width="130" height="100" fill="#ffced9"/>
+      <path d="M0 21h130M0 63h130M22 0v100M64 0v100M106 0v100" stroke="#ffe5e4" stroke-width="12"/>
+      <ellipse cx="65" cy="70" rx="53" ry="22" fill="#ce809b" opacity=".5"/>
+      <ellipse cx="65" cy="66" rx="53" ry="21" fill="#fffdf7" stroke="#ffedea" stroke-width="4"/>
+      <path d="M32 41l60 2v30H32z" fill="#f5bc79"/><path d="M32 55h60v9H32z" fill="#fff8df"/>
+      <path d="M32 59h60" stroke="#ed7180" stroke-width="4" stroke-dasharray="8 4"/>
+      <path d="M32 43l37-22q19 4 23 22v10H32z" fill="#fffef4"/>
+      <path d="M61 23c0-13 24-13 22 0-1 6-7 13-11 13s-11-7-11-13" fill="#e94665"/>
+      <path d="M72 18l-9-5 8 1 2-6 2 6 8-1-7 5" fill="#539477"/>
+      <path d="M66 22l1 3m4 2 1 3m4-9 1 3" stroke="#ffe2af" stroke-width="2"/>
+    </g>
+    <g id="sea">
+      <rect width="130" height="100" fill="#ffc3ae"/><circle cx="85" cy="42" r="22" fill="#fff2b1"/>
+      <path d="M0 43l26-8 37 15 67-7v57H0" fill="#9683be"/>
+      <path d="M0 49h130v51H0" fill="#87acd4"/><path d="M69 52h35m-46 7h30m-5 8h19M58 74h34" stroke="#ffe2ad" stroke-width="3"/>
+      <path d="M0 100V66q33 18 130 21v13" fill="#fff0d3"/>
+    </g>
+    <g id="cat">
+      <rect width="130" height="100" fill="#b3d9c9"/>
+      <path d="M0 34Q9 0 45 3q5 25-45 31M99 0q-1 29 31 33V0" fill="#70a991"/>
+      <path d="M0 67l130-18v51H0" fill="#f1d1ad"/>
+      <path d="M30 100Q34 69 48 60h34q16 10 18 40" fill="#de874c"/>
+      <path d="M32 42l2-31 23 15q8-3 17 0l23-15 1 31c15 51-82 51-66 0" fill="#ffad5b"/>
+      <path d="M46 45c-24 27 14 41 33 31s12-37-3-30L65 56z" fill="#fff1d3"/>
+      <path d="M56 27l2 9m7-10v11m9-10-2 9" stroke="#ce6b34" stroke-width="4" stroke-linecap="round"/>
+      <path d="M45 49q5-6 10 0m20 0q5-6 10 0M58 60q3 5 7 0 4 5 7 0M37 56l-16-3m16 9-16 2m72-8 16-3m-16 9 16 2" fill="none" stroke="#60404a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M60 54h10l-5 6" fill="#bd5864"/>
+    </g>
+    <g id="drink">
+      <rect width="130" height="100" fill="#cdd2ff"/><path d="M0 77L130 24v76H0" fill="#acaee0"/>
+      <ellipse cx="66" cy="86" rx="37" ry="7" fill="#8e8dc3"/>
+      <path d="M71 29l9-23" stroke="#825ea3" stroke-width="7"/><path d="M40 26h50l-6 60H46z" fill="#ffedc8"/>
+      <path d="M44 40h42l-4 43H48z" fill="#c98c69"/><path d="M37 26h56" stroke="white" stroke-width="7"/>
+      <path d="M52 78h28m-23-7h17" stroke="#573f56" stroke-dasharray="6 3" stroke-width="6"/>
+      <use xlink:href="#heart" transform="translate(56 45) scale(.75)"/>
+    </g>
+    <g id="window">
+      <rect x="5" y="6" width="308" height="526" rx="15" fill="#c2b1ed"/>
+      <rect width="308" height="526" rx="15" stroke="#5c456e" stroke-width="2.5" fill="#fffaff"/>
+      <rect x="6" y="6" width="296" height="40" rx="9" fill="url(#bar)"/>
+      <use xlink:href="#heart" transform="translate(18 16) scale(.85)"/>
+      <rect x="267" y="14" width="24" height="24" rx="4" fill="#fffaff" stroke="#755686" stroke-width="1.5"/>
+      <path d="M274 21l10 10m0-10-10 10" stroke="#755686" stroke-width="2"/>
+    </g>
+    <rect id="button" x="18" y="458" width="272" height="50" rx="12" fill="#644185"/>
+    <path id="arrow" d="M0 0h19m-8-8 8 8-8 8" fill="none" stroke="#9766ba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <rect width="1080" height="640" rx="24" fill="url(#dots)"/>
+  <use xlink:href="#arrow" x="355" y="337"/><use xlink:href="#arrow" x="709" y="337"/>
+  <g font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif" font-size="17" font-weight="bold" fill="#49355e">
+    <g transform="translate(32 78)">
+      <text x="154" y="-26" text-anchor="middle" font-size="24">01　依拍攝日挑照片</text>
+      <use xlink:href="#window"/>
+      <text x="51" y="33" font-family="monospace" font-size="20">My Photos</text>
+      <text x="18" y="80">11 / 21　週六</text><text x="290" y="80" text-anchor="end" fill="#b12d6f">已選 2 張</text>
+      <use xlink:href="#cake" x="18" y="94"/><use xlink:href="#sea" x="160" y="94"/>
+      <use xlink:href="#check" x="129" y="113"/>
+      <text x="18" y="231">11 / 22　週日</text>
+      <use xlink:href="#cat" x="18" y="245"/><use xlink:href="#drink" x="160" y="245"/>
+      <use xlink:href="#check" x="129" y="264"/>
+      <rect x="18" y="370" width="272" height="56" rx="10" fill="#f0e8ff"/>
+      <text x="31" y="404">無拍攝日期</text><text x="277" y="404" text-anchor="end" fill="#7443a2">補上日期 ›</text>
+      <use xlink:href="#button"/><text x="154" y="490" text-anchor="middle" font-size="20" fill="white">放入手帳 →</text>
+    </g>
+    <g transform="translate(386 78)">
+      <text x="154" y="-26" text-anchor="middle" font-size="24">02　套模板再排版</text>
+      <use xlink:href="#window"/>
+      <text x="51" y="33" font-family="monospace" font-size="20">Photo Diary</text>
+      <text x="20" y="75">紀錄日　11 / 21 ▾</text><text x="288" y="75" text-anchor="end" fill="#287565">✓ 已儲存</text>
+      <rect x="21" y="89" width="266" height="376" rx="3" fill="url(#paper)" stroke="#dfc9b4"/>
+      <text x="46" y="128" font-size="23" fill="#a33567">我的生活碎片</text>
+      <use xlink:href="#heart" transform="translate(199 107) scale(.85)"/>
+      <g transform="translate(47 165) rotate(-5)">
+        <rect x="3" y="4" width="166" height="150" fill="#d1b8aa"/>
+        <rect width="166" height="150" fill="white" stroke="#eddbd6"/>
+        <use xlink:href="#cake" transform="translate(8 8) scale(1.15)"/>
+        <rect x="42" y="-8" width="83" height="20" fill="url(#tape)" transform="rotate(3 80 0)"/>
+      </g>
+      <use xlink:href="#star" x="245" y="206"/>
+      <use xlink:href="#star" transform="translate(232 231) scale(.45)"/>
+      <g transform="translate(152 271) rotate(7)">
+        <rect x="3" y="4" width="116" height="106" fill="#d1b8aa"/>
+        <rect width="116" height="106" fill="white" stroke="#eddbd6"/>
+        <use xlink:href="#cat" transform="translate(6 6) scale(.8)"/>
+        <rect x="29" y="-8" width="64" height="16" fill="url(#tape)"/>
+      </g>
+      <use xlink:href="#star" x="78" y="353"/>
+      <use xlink:href="#heart" transform="translate(103 331) scale(.65)"/>
+      <text x="44" y="413">週末吃了草莓蛋糕，</text><text x="44" y="439">還遇見一隻愛笑的貓。</text>
+      <g text-anchor="middle" font-size="16" fill="#69428d">
+        <text x="45" y="503">＋照片</text><text x="120" y="503">文字</text><text x="190" y="503">貼紙</text><text x="261" y="503">復原</text>
+      </g>
+    </g>
+    <g transform="translate(740 78)">
+      <text x="154" y="-26" text-anchor="middle" font-size="24">03　從日曆翻回那頁</text>
+      <use xlink:href="#window"/>
+      <text x="51" y="33" font-family="monospace" font-size="20">My Calendar</text>
+      <g text-anchor="middle">
+        <text x="154" y="88" font-size="22">‹　2026.11　›</text>
+        <rect x="17" y="102" width="274" height="32" rx="8" fill="#eee4ff"/>
+        <circle cx="271" cy="214" r="17" fill="#c83175"/>
+        <text x="37 76 115 154 193 232 271" y="124" font-size="15">日一二三四五六</text>
+        <g font-family="monospace" font-size="16">
+          <text x="37 76 115 154 193 232 271" y="158">1234567</text>
+          <text y="189"><tspan x="37">8</tspan><tspan x="76">9</tspan><tspan x="115">10</tspan><tspan x="154">11</tspan><tspan x="193">12</tspan><tspan x="232">13</tspan><tspan x="271">14</tspan></text>
+          <text y="220"><tspan x="37">15</tspan><tspan x="76">16</tspan><tspan x="115">17</tspan><tspan x="154">18</tspan><tspan x="193">19</tspan><tspan x="232">20</tspan><tspan x="271" fill="white">21</tspan></text>
+          <text y="251"><tspan x="37">22</tspan><tspan x="76">23</tspan><tspan x="115">24</tspan><tspan x="154">25</tspan><tspan x="193">26</tspan><tspan x="232">27</tspan><tspan x="271">28</tspan></text>
+          <text y="282"><tspan x="37">29</tspan><tspan x="76">30</tspan></text>
+        </g>
+      </g>
+      <path d="M18 306H290" stroke="#cfbbe8" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="18" y="343">11 / 21　週六</text><text x="290" y="343" text-anchor="end" fill="#b12d6f">1 則紀錄</text>
+      <rect x="18" y="360" width="272" height="80" rx="10" fill="#ffebf4"/>
+      <use xlink:href="#cake" transform="translate(29 370) scale(.6)"/>
+      <text x="120" y="392" font-size="19">週末散步</text><text x="120" y="419" font-size="15">第 1 頁・我的生活碎片</text>
+      <use xlink:href="#button"/><text x="154" y="490" text-anchor="middle" font-size="20" fill="white">翻到這一頁 →</text>
+    </g>
+  </g>
+</svg>

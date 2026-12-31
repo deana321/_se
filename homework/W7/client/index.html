@@ -1,53 +1,219 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>W7 聚會分帳與行程投票</title>
-<link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#87d6ff" />
+  <title>揪好伴｜聚會分帳與行程投票</title>
+  <link rel="icon" href="shiba.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&amp;display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./style.css?v=trip3" />
 </head>
 <body>
-<main>
-<h1>聚會分帳與行程投票 <small>W7</small></h1>
+  <div class="scenery" aria-hidden="true">
+    <svg class="sun" viewBox="490 6 120 120"><use href="trip.svg?v=3#sun" /></svg>
+  </div>
+  <header>
+    <div class="container toolbar">
+      <a class="brand" href="./" aria-label="揪好伴首頁"><img src="shiba.svg" width="45" height="44" alt="" />揪好伴</a>
+      <button class="quiet" id="helpButton">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#help" /></svg>使用說明
+      </button>
+      <button class="outline" id="goHome" hidden>回首頁</button>
+    </div>
+  </header>
 
-<section>
-<h2>1. 建立房間</h2>
-<input data-testid="room-title" id="roomTitle" placeholder="例如：週末台南兩天一夜" />
-<button data-testid="create-room" id="btnRoom">建立房間</button>
-<div data-testid="room-link" id="roomLink"></div>
-</section>
+  <main class="container">
+    <section id="welcome" class="cover">
+      <div class="hero">
+        <h1>揪團出遊，<br /><span>輕鬆分帳！</span>
+          <svg viewBox="0 0 60 55" class="spark" aria-hidden="true">
+            <path d="M25 7q1 19 22 21-21 1-22 22Q23 29 4 28 24 26 25 7Z" fill="#ffcf41" stroke="#fff" stroke-width="4" stroke-linejoin="round" />
+            <path d="M49 3v12m-6-6h12" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        </h1>
+        <p>約時間、記開銷、算分帳，一個房間全搞定。</p>
+        <form id="roomForm">
+          <label class="room-name">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#flag" /></svg>
+            <input data-testid="room-title" id="roomTitle" aria-label="聚會名稱" placeholder="輸入聚會名稱，例如：週末台南行" maxlength="100" />
+          </label>
+          <button class="primary" data-testid="create-room" id="btnRoom">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>建立房間
+          </button>
+          <button type="button" class="outline" id="joinButton">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#enter" /></svg>加入房間
+          </button>
+        </form>
+      </div>
+      <div class="landscape">
+        <svg class="sky" viewBox="0 0 660 145" aria-hidden="true">
+          <g stroke="#325979" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+            <path d="M58 140c52-14 268 3 252-55-10-39-60-15-30 7 32 24 72 9 109-11" fill="none" stroke-dasharray="6 9" />
+            <path d="m384 61 71-30-26 61-20-17-7 11-2-17Z" fill="#fffdf6" />
+            <path d="m400 69 55-38-46 44-7 11Z" fill="#ffc076" />
+          </g>
+          <path d="M201 44v17m-8-8h16m268 61v13m-6-6h12" stroke="white" stroke-linecap="round" stroke-width="5" />
+        </svg>
+        <svg class="car" viewBox="110 0 425 270" aria-hidden="true">
+          <ellipse cx="345" cy="245" rx="182" ry="12" transform="rotate(-4 345 245)" fill="#ae652f" opacity=".36" />
+          <use href="trip.svg?v=3#ride" />
+        </svg>
+      </div>
+    </section>
 
-<section>
-<h2>2. 成員（免登入）</h2>
-<input data-testid="member-name" id="memberName" placeholder="名字" />
-<button data-testid="add-member" id="btnMember">加入成員</button>
-<ul data-testid="member-list" id="memberList"></ul>
-</section>
+    <div id="workspace" hidden>
+      <section class="room-banner">
+        <div data-testid="room-link" id="roomLink">
+          <h1 id="currentTitle"></h1>
+          <div class="room-actions">
+            <p>房間代碼 <strong id="roomCode"></strong></p>
+            <button class="primary" id="copyLink">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#link" /></svg>複製邀請連結
+            </button>
+          </div>
+        </div>
+        <img class="trip" src="trip.svg?v=3" alt="" />
+      </section>
 
-<section>
-<h2>3. 時間投票</h2>
-<input data-testid="poll-title" id="pollTitle" placeholder="投票主題，如：聚餐時間" value="聚餐時間" />
-<input data-testid="poll-options" id="pollOptions" placeholder="選項用逗號分隔" value="11/25 晚上, 11/26 中午" />
-<button data-testid="create-poll" id="btnPoll">建立投票</button>
-<div data-testid="poll-list" id="pollList"></div>
-<div data-testid="poll-result" id="pollResult"></div>
-</section>
+      <div role="tablist" aria-label="聚會功能">
+        <button role="tab" aria-selected="true" aria-controls="people" id="peopleTab">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#people" /></svg><span><span class="wide">聚會</span>成員</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="polling" id="pollingTab" tabindex="-1">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#calendar" /></svg><span><span class="wide">時間</span>投票</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="spending" id="spendingTab" tabindex="-1">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#wallet" /></svg><span><span class="wide">聚會</span>記帳</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="summary" id="summaryTab" tabindex="-1">
+          <svg class="art" aria-hidden="true"><use href="icons.svg#coins" /></svg><span><span class="wide">分帳</span>結算</span>
+        </button>
+      </div>
+      <section role="tabpanel" id="people" aria-labelledby="peopleTab">
+        <form id="memberForm" class="stack">
+          <h2>加入成員</h2>
+          <label>成員暱稱<input data-testid="member-name" id="memberName" placeholder="輸入名字" maxlength="50" required /></label>
+          <button data-testid="add-member" id="btnMember">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>加入成員
+          </button>
+        </form>
+        <div class="sheet">
+          <h2>成員名單 <span class="count" id="memberCount">0 人</span></h2>
+          <template id="avatars">
+            <img class="avatar" src="shiba.svg" alt="" />
+            <svg class="avatar" viewBox="182 9 120 124" aria-hidden="true"><use href="trip.svg?v=3#rabbit" /></svg>
+            <svg class="avatar" viewBox="355 49 100 98" aria-hidden="true"><use href="trip.svg?v=3#bear" /></svg>
+          </template>
+          <ul data-testid="member-list" id="memberList" aria-live="polite"></ul>
+          <div class="empty">
+            <div class="peek">
+              <img src="shiba.svg" alt="" />
+              <svg viewBox="0 0 180 80" aria-hidden="true">
+                <g fill="none" stroke-linecap="round">
+                  <path stroke="#dfd6c6" stroke-width="2" d="M13 67h154" />
+                  <path stroke="#ffc15a" stroke-width="3" d="M32 34v12m-6-6h12m104-20v8m-4-4h8" />
+                  <path stroke="#f3ab66" stroke-width="3" d="M49 10l5 6m-16 4 8 3m92 20 7-4" />
+                </g>
+                <path fill="#fffaf1" stroke="#392e29" stroke-width="2.8" d="M55 67c0-16 22-16 22 0 0 7-22 7-22 0Zm48 0c0-16 22-16 22 0 0 7-22 7-22 0Z" />
+              </svg>
+            </div>
+            還沒有成員，快揪朋友一起吧！
+          </div>
+        </div>
+      </section>
 
-<section>
-<h2>4. 記帳（均分）</h2>
-<input data-testid="expense-title" id="expTitle" placeholder="項目，如：熱炒店晚餐" value="熱炒店晚餐" />
-<input data-testid="expense-amount" id="expAmount" placeholder="金額(元)" value="900" inputmode="numeric" />
-<select data-testid="expense-paidby" id="expPaidBy"></select>
-<button data-testid="add-expense" id="btnExpense">新增支出（全員均分）</button>
-<ul data-testid="expense-list" id="expList"></ul>
-</section>
+      <section role="tabpanel" id="polling" aria-labelledby="pollingTab" hidden>
+        <form id="pollForm" class="stack">
+          <h2>建立時間投票</h2>
+          <label>投票主題
+            <input data-testid="poll-title" id="pollTitle" placeholder="例如：聚餐時間" value="聚餐時間" required />
+          </label>
+          <label><span class="label-row">候選時段 <small>用逗號分隔</small></span>
+            <input data-testid="poll-options" id="pollOptions" placeholder="例如：週六中午, 週日晚上" value="週六中午, 週日晚上" required />
+          </label>
+          <button data-testid="create-poll" id="btnPoll">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>建立投票
+          </button>
+        </form>
+        <div class="sheet">
+          <h2>時段票選</h2>
+          <div id="polls" hidden>
+            <label>投票人<select id="voter"></select></label>
+            <div data-testid="poll-list" id="pollList"></div>
+            <div data-testid="poll-result" id="pollResult" aria-live="polite"></div>
+          </div>
+          <div class="empty"><svg class="art" aria-hidden="true"><use href="icons.svg#calendar" /></svg>建立投票後，就可以選時段囉！</div>
+        </div>
+      </section>
 
-<section>
-<h2>5. 結算</h2>
-<button data-testid="calc-settle" id="btnSettle">計算最簡轉帳</button>
-<div data-testid="settle-result" id="settleResult"></div>
-</section>
-</main>
-<script src="app.js"></script>
+      <section role="tabpanel" id="spending" aria-labelledby="spendingTab" hidden>
+        <form id="expenseForm" class="stack">
+          <h2>聚會記帳</h2>
+          <label>支出項目
+            <input data-testid="expense-title" id="expTitle" placeholder="例如：熱炒店晚餐" value="熱炒店晚餐" required />
+          </label>
+          <div class="inline-fields cost-fields">
+            <label>金額
+              <span class="amount"><span>NT$</span><input data-testid="expense-amount" id="expAmount" placeholder="0" value="900" inputmode="decimal" required /></span>
+            </label>
+            <label>付款人
+              <select data-testid="expense-paidby" id="expPaidBy"><option value="">選擇成員</option></select>
+            </label>
+          </div>
+          <button data-testid="add-expense" id="btnExpense">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>新增支出（全員均分）
+          </button>
+        </form>
+        <div class="sheet">
+          <h2>支出明細</h2>
+          <ul data-testid="expense-list" id="expList" aria-live="polite"></ul>
+          <div class="empty"><svg class="art" aria-hidden="true"><use href="icons.svg#wallet" /></svg>還沒有支出，記下第一筆開銷吧！</div>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="summary" aria-labelledby="summaryTab" hidden>
+        <div class="stack">
+          <h2>分帳結算</h2>
+          <dl>
+            <div><dt>總支出</dt><dd id="total">NT$ 0</dd></div>
+            <div><dt>平均每人</dt><dd id="average">NT$ 0</dd></div>
+          </dl>
+          <button class="dark" data-testid="calc-settle" id="btnSettle">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#calculator" /></svg>計算最簡轉帳
+          </button>
+        </div>
+        <div class="sheet">
+          <h2>轉帳清單</h2>
+          <div data-testid="settle-result" id="settleResult" aria-live="polite"></div>
+          <div class="empty"><svg class="art" aria-hidden="true"><use href="icons.svg#coins" /></svg>計算後就能看到誰該給誰多少錢。</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="help" aria-labelledby="helpTitle">
+    <form method="dialog"><button class="quiet" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="icons.svg#close" /></svg></button></form>
+    <h2 id="helpTitle">揪好伴使用說明</h2>
+    <ol>
+      <li>輸入聚會名稱建立房間，複製邀請連結給朋友。已有房間代碼也可以直接加入。</li>
+      <li>把大家的暱稱加入成員名單，投票時選擇自己的名字。</li>
+      <li>填入 2 到 10 個候選時段，用逗號分隔。「可以」計 2 分，「勉強」計 1 分。</li>
+      <li>人到齊後，填寫支出項目、金額及付款人。每筆支出由當時的成員均分。</li>
+      <li>按「計算最簡轉帳」查看誰要轉給誰、轉多少錢。</li>
+    </ol>
+  </dialog>
+  <dialog id="join" aria-labelledby="joinTitle">
+    <form method="dialog"><button class="quiet" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="icons.svg#close" /></svg></button></form>
+    <h2 id="joinTitle">加入房間</h2>
+    <form id="joinForm" class="stack">
+      <label>房間代碼或邀請連結<input id="invite" placeholder="輸入 8 碼代碼或貼上連結" required autofocus /></label>
+      <p role="alert" id="joinError"></p>
+      <button class="primary">加入房間</button>
+    </form>
+  </dialog>
+  <div id="notice" role="status"></div>
+  <script src="./app.js?v=trip3"></script>
 </body>
 </html>

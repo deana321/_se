@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 288">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .eyes, .rays, .rim { transform-box: fill-box; transform-origin: center; }
+      .eyes { animation: blink 4s infinite; }
+      .rays { animation: turn 42s linear infinite; }
+      .rim { animation: turn 2s linear infinite; }
+      .speed { animation: whoosh 1.3s ease-in-out infinite; }
+    }
+    @keyframes blink { 0%, 47%, 54%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.05); } }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes whoosh { 50% { transform: translateX(-8px); opacity: .3; } }
+  </style>
+  <defs>
+    <g id="pine" stroke="#365846" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0-20V0" stroke-width="5" />
+      <path fill="#72b68a" d="M0-88-17-56h8l-15 24h11l-15 23q28 5 56 0L13-32h11L9-56h8Z" />
+      <path fill="none" d="M0-9v-44m0 30-10-9m10 0 9-8" />
+    </g>
+    <g id="daisy">
+      <path fill="#fffcf1" d="M-3-4c-2-10 10-9 7 0 10-4 11 7 2 6C12 10 1 13 0 5c-4 9-12 2-6-3-10 0-6-11 3-6Z" />
+      <circle fill="#ffbb34" r="3.5" />
+    </g>
+    <g id="wheel" stroke="#382c28" stroke-width="3.5">
+      <circle r="32" fill="#494448" />
+      <circle r="18.5" fill="#fffae9" />
+      <circle r="7" fill="#ffc654" />
+      <path class="rim" d="M-22-8q4-11 14-14M22 8q-4 11-14 14" fill="none" stroke="#847c77" stroke-linecap="round" />
+    </g>
+  </defs>
+
+  <!-- Sun, clouds and distant peaks -->
+  <g id="sun" transform="translate(550 66)" stroke-linecap="round">
+    <path class="rays" d="M0-45v-9m0 99v9m-45-54h-9m99 0h9M-32-32l-7-7m71 7 7-7m-7 71 7 7m-71-7-7 7" fill="none" stroke="#ffae27" stroke-width="5" />
+    <circle r="35" fill="#ffcb41" />
+    <path class="eyes" d="M-12-2v4m24-4v4" stroke="#693d21" stroke-width="3.5" />
+    <path d="M-5 6q5 6 10 0" fill="none" stroke="#693d21" stroke-width="3.5" />
+    <path d="M-21 6h4m34 0h4" stroke="#ff995e" stroke-width="6" />
+  </g>
+  <path fill="#fffcf2" d="M456 110c0-14 14-23 26-19 4-26 42-26 47 3 12-5 25 3 25 16ZM596 65q3-18 23-16c1-24 29-33 45-18v34ZM144 60q2-12 16-13c2-21 33-22 36 2q14-1 16 11ZM4 205q1-14 18-14c3-22 27-27 40-8q15-5 21 11 13 0 15 11Z" />
+  <path fill="#b8dfc5" d="M34 255q53-88 95-61l52-48q29-33 55-7l93 89 89-65q27-28 53-6l67 59 63-82q35-42 64-30v170Z" />
+  <path fill="#88cabe" d="M350 247 496 142q25-18 49 8l64 67 57-79v137H336ZM77 259l72-60q21-20 44 1l82 54Z" />
+  <path fill="#a9ce80" d="M13 274q110-100 217-53l225 10q123-69 210-45v103H0Z" />
+  <path fill="#7cb57b" d="M474 251q81-51 162-35 3-23 31-25v89Z" />
+  <use href="#pine" transform="translate(169 222) scale(.85)" />
+  <use href="#pine" transform="translate(596 219) scale(1.3)" />
+  <use href="#pine" transform="translate(637 217) scale(.86)" />
+  <path d="M65 250q40-26 72-13t63-5q25-14 44 3l314-13q9-25 28-11 27-26 44 0 15-8 31 2v77H65Z" fill="#b4d881" />
+
+  <!-- The little dotted route on the map -->
+  <path d="M4 132c40 22 92 5 78-16-13-20-52 14-15 31 31 15 78-9 62-50" stroke="#755239" stroke-width="2.8" stroke-dasharray="6 9" stroke-linecap="round" fill="none" />
+  <g stroke="#382c28" stroke-width="3.5" stroke-linejoin="round" transform="translate(112 62) rotate(-20)">
+    <path d="M-22 0a22 22 0 1 1 44 0C22 15 0 35 0 35S-22 15-22 0Z" fill="#ff714d" />
+    <circle r="8.5" fill="#fff8e4" />
+  </g>
+  <path d="M444 45q6-3 12 3 0-8 9-9m-2 22q5-3 10 1 1-6 7-7M50 75q6-2 10 4 2-7 9-8" fill="none" stroke="#8a6748" stroke-linecap="round" stroke-width="3" />
+
+  <!-- Curving road and meadow -->
+  <path d="M0 288q80-55 252-62l408-10v72Z" fill="#ffdf9b" />
+  <path d="M38 281q118-45 235-44l390-13v64H29Z" fill="#f9cd86" />
+  <path d="M43 281q26-12 52-17m44-8q16-4 38-5m362-12 55-2" stroke="#fff4d4" stroke-width="6" stroke-linecap="round" fill="none" />
+  <path d="M162 258q139-17 336-11" fill="none" stroke="#c98c52" stroke-width="10" stroke-linecap="round" opacity=".6" />
+  <path d="M22 288q8-23 34-16 9-30 40-13 16-10 31 8 40-8 51 21Zm344 0q68-38 148-28 15-18 35-15 9-25 44-17 37-22 70-6v66Z" fill="#95c56d" />
+  <path d="M497 288q17-23 78-24 41-30 89-17v41Z" fill="#b9dc7d" />
+  <g stroke="#609754" stroke-width="3.4" fill="none" stroke-linecap="round">
+    <path d="m53 281-3-7m11 6 3-8m402 3-4-7m11 6 4-7m106-17-3-8m10 7 4-10m37 31-3-8m10 7 4-9M108 226l-4-6m11 5 3-6" />
+  </g>
+  <use href="#daisy" x="95" y="266" /><use href="#daisy" x="543" y="265" />
+  <use href="#daisy" transform="translate(621 232) scale(1.1)" /><use href="#daisy" transform="translate(139 280) scale(.65)" />
+  <use href="#daisy" transform="translate(575 279) scale(.68)" />
+
+  <!-- Three friends in a tangerine convertible -->
+  <g id="ride" transform="rotate(-4 344 189)" stroke="#382c28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path class="speed" d="M133 160h39m-27 13h19m-45 29h35M163 225h21" fill="none" stroke-width="3.3" />
+    <path d="M191 184v-54q0-7 8-7h9v-9q0-5 5-5h13q5 0 5 5v9h15v61Z" fill="#bf7950" />
+    <rect x="186" y="122" width="68" height="53" rx="8" fill="#ebb676" />
+    <path d="M199 123v38m39-38v38" stroke="#915634" stroke-width="5" />
+    <path d="M215 165q-1-32 34-41 32-6 41 26l112-27 39 42Z" fill="#ff8875" />
+
+    <!-- Rabbit -->
+    <g id="rabbit" transform="translate(251 93) rotate(-9)">
+      <path d="M-31-19C-51-49-45-74-34-73c13 1 20 31 22 42l13-1C-1-58 5-80 17-78c15 3 10 32 5 53C41-14 46 8 33 21 19 37-20 36-34 19c-10-11-9-25 3-38Z" fill="#fffdf3" />
+      <path d="M-31-57q5 7 7 22m39-28-3 26" stroke="#ffb6a8" stroke-width="7" />
+      <path d="M-18-3v4m32-4v4m-21 6q4 6 8 0" fill="none" stroke-width="4.4" />
+      <path d="M-27 7h5m43 0h5" stroke="#ffafa5" stroke-width="7" />
+    </g>
+    <path d="M227 137h45m-42 11h38" stroke="#fff3cf" stroke-width="6" />
+
+    <!-- Driver and steering wheel -->
+    <path d="M376 164q0-34 29-37 32-4 39 36" fill="#70cabb" />
+    <g id="bear" transform="translate(405 100) rotate(4)">
+      <circle cx="-28" cy="-25" r="13.5" fill="#ad6c44" />
+      <circle cx="27" cy="-25" r="13.5" fill="#ad6c44" />
+      <path d="M-38-1q3-33 38-33 38 0 40 33 3 35-40 35-42 0-38-35Z" fill="#c48452" />
+      <ellipse cx="7" cy="13" rx="17" ry="13" fill="#ffe0b4" stroke="none" />
+      <path d="M-26-9H0Q1 6-13 6-25 6-26-9Zm35 0h26Q34 6 22 6 8 6 9-9Z" fill="#3c3937" />
+      <path d="M-37-12l11 3M1-7h7m-3 16h4m-5 7q4 4 9 0" fill="none" />
+      <path d="m-16-5-4 5m40-5-4 5" stroke="#fff7e1" stroke-width="2.6" />
+    </g>
+    <path d="M426 157q16-32 31 0" fill="none" stroke-width="6" />
+    <ellipse cx="425" cy="150" rx="11" ry="8" fill="#c48452" />
+    <path d="m442 156-5-43q0-8 10-4 18 6 27 52Z" fill="#a6e0e8" />
+    <path d="m444 128 8-9m-7 23 12-13" stroke="#fffdf3" stroke-width="4" />
+
+    <!-- Shiba passenger -->
+    <path d="M288 160q-2-42 41-42t38 44Z" fill="#ffc658" />
+    <path d="m308 118-45-14 7 13-12 5q22 10 50 2l15 23 30-23-25-6Z" fill="#5cc1a2" />
+    <g transform="translate(326 83) rotate(-3)">
+      <path d="M-43-8q-5-37 3-41 7-4 27 15 13-3 26 0Q32-54 40-50q8 3 4 42 17 31-9 43-15 7-35 7-25 0-39-10-18-15-4-40Z" fill="#ffab4c" />
+      <path d="m-35-18 1-20 13 12ZM35-18l-1-20-13 12Z" fill="#ff8976" stroke="none" />
+      <path d="M-48 12q12-4 27 4 20-19 44-1 12-7 24-3 1 27-47 28-42-1-48-28Z" fill="#fff9ed" stroke="none" />
+      <path class="eyes" d="M-18-2v4m38-4v4" stroke-width="6" />
+      <path d="M-22-14l6-2m33 0 6 2" stroke="#fff9ed" stroke-width="5" />
+      <path d="M-36 11h7m60 0h7" stroke="#ff8c76" stroke-width="7" />
+      <path d="M-3 9q4-3 9 0-4 6-9 0Z" fill="#392e29" />
+      <path d="M-7 19q1 13 9 13t9-13l-9-4Z" fill="#ff8170" stroke-width="3" />
+      <path d="M-11 17q6 6 13-3 7 9 13 3" fill="#fff9ed" stroke-width="3" />
+    </g>
+
+    <!-- Bodywork -->
+    <path d="M188 151h266q41 0 54 17 9 11 7 38-1 13-18 13H194q-17 0-17-16v-39q0-13 11-13Z" fill="#ff7839" />
+    <path d="M183 202h326v13H183Z" fill="#ef5429" stroke="none" />
+    <path d="M179 167h319v8H179Z" fill="#fff2d3" stroke="none" />
+    <path d="M289 152v41q0 15 13 15h86q12 0 12-15v-41" fill="none" stroke="#963f21" stroke-width="2.6" />
+    <path d="M305 162h14" stroke-width="4" />
+    <path d="m342 167 6 10 11 2-8 8 1 11-10-5-10 5 2-11-8-8 11-2Z" fill="#ffdc57" stroke-width="2.6" />
+    <rect x="174" y="169" width="13" height="21" rx="5" fill="#ff5341" />
+    <path d="M492 166h14q9 6 9 22h-14q-10 0-10-11Z" fill="#ffec92" />
+    <path d="M205 218h-28q-8-1-8-9t9-8h26m281 0h31q9 0 9 8t-8 9h-32" fill="#fff9ed" />
+    <path d="M201 217a42 42 0 0 1 84 0Zm204 0a42 42 0 0 1 84 0Z" fill="#ff9a50" />
+    <use href="#wheel" x="243" y="218" />
+    <use href="#wheel" x="447" y="218" />
+    <path fill="#fffdf3" d="M221 150q0-11 10-11t10 11c0 9-20 9-20 0Zm39 0q0-11 10-11t10 11c0 9-20 9-20 0Z" />
+    <path fill="#fff9ed" d="M294 150q0-13 12-13t12 13c0 11-24 11-24 0Zm51 0q0-13 12-13t12 13c0 11-24 11-24 0Z" />
+    <path d="M417 151q-4 12 5 17" fill="none" />
+    <rect x="414" y="142" width="23" height="16" rx="7" fill="#ffaf46" />
+  </g>
+</svg>

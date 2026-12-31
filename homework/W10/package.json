@@ -1,0 +1,36 @@
+{
+  "name": "diary-month-grid",
+  "version": "1.0.0",
+  "description": "Create a diary-friendly month grid with adjacent dates, Sunday or Monday start, and a local today marker. 手帳月曆產生器。",
+  "keywords": ["calendar", "month-grid", "diary", "planner", "typescript"],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": ["dist/index.js", "dist/index.d.ts"],
+  "scripts": {
+    "dev": "vite demo --host 127.0.0.1 --port 5210 --strictPort",
+    "build": "tsc -p tsconfig.json",
+    "build:demo": "tsc -p demo/tsconfig.json && vite build demo --base ./ --outDir ../demo-dist --emptyOutDir",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test && npm run build:demo"
+  },
+  "devDependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
